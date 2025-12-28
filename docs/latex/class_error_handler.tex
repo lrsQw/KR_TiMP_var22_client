@@ -1,0 +1,148 @@
+\doxysection{Класс Error\+Handler}
+\hypertarget{class_error_handler}{}\label{class_error_handler}\index{ErrorHandler@{ErrorHandler}}
+
+
+Класс для обработки ошибок  
+
+
+
+
+{\ttfamily \#include $<$client.\+h$>$}
+
+\doxysubsubsection*{Открытые статические члены}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{class_error_handler_a24e77dcffcbb0e114e5245c9f074ee18}{handle\+File\+Error}} (const string \&error)
+\begin{DoxyCompactList}\small\item\em Обработать ошибку работы с файлом \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{class_error_handler_a303c47f8c0dc1fa309a37397ccd329c1}{handle\+Network\+Error}} (const string \&error)
+\begin{DoxyCompactList}\small\item\em Обработать сетевую ошибку \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{class_error_handler_af74c9480b589bd20bc8803e55a7fdddd}{handle\+Authentication\+Error}} (const string \&error)
+\begin{DoxyCompactList}\small\item\em Обработать ошибку аутентификации \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{class_error_handler_a7b5f30d88baf384d7d3a109710c5d4d7}{handle\+Generic\+Error}} (const string \&error)
+\begin{DoxyCompactList}\small\item\em Обработать общую ошибку \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{class_error_handler_a8c1422e15c5f057d7a49f7b4ec454754}{log\+Error}} (const string \&message)
+\begin{DoxyCompactList}\small\item\em Записать сообщение об ошибке в лог \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс для обработки ошибок 
+
+Предоставляет статические методы для обработки различных типов ошибок с выводом соответствующих сообщений в стандартный поток ошибок. 
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00416}{416}}
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{class_error_handler_af74c9480b589bd20bc8803e55a7fdddd}\label{class_error_handler_af74c9480b589bd20bc8803e55a7fdddd} 
+\index{ErrorHandler@{ErrorHandler}!handleAuthenticationError@{handleAuthenticationError}}
+\index{handleAuthenticationError@{handleAuthenticationError}!ErrorHandler@{ErrorHandler}}
+\doxysubsubsection{\texorpdfstring{handleAuthenticationError()}{handleAuthenticationError()}}
+{\footnotesize\ttfamily void Error\+Handler\+::handle\+Authentication\+Error (\begin{DoxyParamCaption}\item[{const string \&}]{error }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Обработать ошибку аутентификации 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em error} & Сообщение об ошибке \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00631}{631}}
+
+\Hypertarget{class_error_handler_a24e77dcffcbb0e114e5245c9f074ee18}\label{class_error_handler_a24e77dcffcbb0e114e5245c9f074ee18} 
+\index{ErrorHandler@{ErrorHandler}!handleFileError@{handleFileError}}
+\index{handleFileError@{handleFileError}!ErrorHandler@{ErrorHandler}}
+\doxysubsubsection{\texorpdfstring{handleFileError()}{handleFileError()}}
+{\footnotesize\ttfamily void Error\+Handler\+::handle\+File\+Error (\begin{DoxyParamCaption}\item[{const string \&}]{error }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Обработать ошибку работы с файлом 
+
+Реализация класса \doxylink{class_error_handler}{Error\+Handler}.
+
+
+\begin{DoxyParams}{Аргументы}
+{\em error} & Сообщение об ошибке\\
+\hline
+\end{DoxyParams}
+Обработать ошибку работы с файлом 
+\begin{DoxyParams}{Аргументы}
+{\em error} & Сообщение об ошибке \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00615}{615}}
+
+\Hypertarget{class_error_handler_a7b5f30d88baf384d7d3a109710c5d4d7}\label{class_error_handler_a7b5f30d88baf384d7d3a109710c5d4d7} 
+\index{ErrorHandler@{ErrorHandler}!handleGenericError@{handleGenericError}}
+\index{handleGenericError@{handleGenericError}!ErrorHandler@{ErrorHandler}}
+\doxysubsubsection{\texorpdfstring{handleGenericError()}{handleGenericError()}}
+{\footnotesize\ttfamily void Error\+Handler\+::handle\+Generic\+Error (\begin{DoxyParamCaption}\item[{const string \&}]{error }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Обработать общую ошибку 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em error} & Сообщение об ошибке \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00639}{639}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00759}{Client\+Application\+::run()}}.
+
+\Hypertarget{class_error_handler_a303c47f8c0dc1fa309a37397ccd329c1}\label{class_error_handler_a303c47f8c0dc1fa309a37397ccd329c1} 
+\index{ErrorHandler@{ErrorHandler}!handleNetworkError@{handleNetworkError}}
+\index{handleNetworkError@{handleNetworkError}!ErrorHandler@{ErrorHandler}}
+\doxysubsubsection{\texorpdfstring{handleNetworkError()}{handleNetworkError()}}
+{\footnotesize\ttfamily void Error\+Handler\+::handle\+Network\+Error (\begin{DoxyParamCaption}\item[{const string \&}]{error }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Обработать сетевую ошибку 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em error} & Сообщение об ошибке \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00623}{623}}
+
+\Hypertarget{class_error_handler_a8c1422e15c5f057d7a49f7b4ec454754}\label{class_error_handler_a8c1422e15c5f057d7a49f7b4ec454754} 
+\index{ErrorHandler@{ErrorHandler}!logError@{logError}}
+\index{logError@{logError}!ErrorHandler@{ErrorHandler}}
+\doxysubsubsection{\texorpdfstring{logError()}{logError()}}
+{\footnotesize\ttfamily void Error\+Handler\+::log\+Error (\begin{DoxyParamCaption}\item[{const string \&}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Записать сообщение об ошибке в лог 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em message} & Сообщение для логирования \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00647}{647}}
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{client_8h}{client.\+h}}\item 
+\mbox{\hyperlink{client_8cpp}{client.\+cpp}}\end{DoxyCompactItemize}

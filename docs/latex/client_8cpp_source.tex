@@ -1,0 +1,496 @@
+\doxysection{client.\+cpp}
+\hypertarget{client_8cpp_source}{}\label{client_8cpp_source}\mbox{\hyperlink{client_8cpp}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{client_8h}{client.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00021}\mbox{\hyperlink{class_command_line_parser_a76e2abf41fa34c49629b1f90f25d4b6f}{00021}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_command_line_parser_a76e2abf41fa34c49629b1f90f25d4b6f}{CommandLineParser::showHelp}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00022}00022\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Использование:\ client\ [опции]\(\backslash\)n\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00023}00023\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}Опции:\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00024}00024\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ \ -\/a,\ -\/-\/address\ ADDR\ \ \ \ Адрес\ сервера\ (обязательно)\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00025}00025\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ \ -\/p,\ -\/-\/port\ PORT\ \ \ \ \ \ \ Порт\ сервера\ (по\ умолчанию:\ "{}}\ <<\ \mbox{\hyperlink{client_8h_a610f3f15565288af94817eb21fea9d13}{DEFAULT\_PORT}}\ <<\ \textcolor{stringliteral}{"{})\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ \ -\/i,\ -\/-\/input\ FILE\ \ \ \ \ \ Входной\ файл\ с\ векторами\ в\ формате\ TXT\ (обязательно)\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ \ -\/o,\ -\/-\/output\ FILE\ \ \ \ \ Выходной\ файл\ для\ результатов\ в\ формате\ BIN\ (обязательно)\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ \ -\/c,\ -\/-\/config\ FILE\ \ \ \ \ Файл\ аутентификации\ (по\ умолчанию:\ "{}}\ <<\ \mbox{\hyperlink{client_8h_a740dcd061400c5e9b68a76d6e22cab91}{DEFAULT\_AUTH\_FILE}}\ <<\ \textcolor{stringliteral}{"{})\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00029}00029\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ \ -\/h,\ -\/-\/help\ \ \ \ \ \ \ \ \ \ \ \ Показать\ справку\(\backslash\)n\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00030}00030\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}Пример:\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}client\ -\/a\ 127.0.0.1\ -\/p\ 33333\ -\/i\ vectors.txt\ -\/o\ result.bin\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00032}00032\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00044}\mbox{\hyperlink{class_command_line_parser_a869c8a33f53ef16879ba6ee3216f5081}{00044}}\ \mbox{\hyperlink{struct_client_params}{ClientParams}}\ \mbox{\hyperlink{class_command_line_parser_a869c8a33f53ef16879ba6ee3216f5081}{CommandLineParser::parse}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[])\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00045}00045\ \ \ \ \ \mbox{\hyperlink{struct_client_params}{ClientParams}}\ params;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00046}00046\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00047}00047\ \ \ \ \ \textcolor{comment}{//\ Если\ только\ имя\ программы,\ показываем\ справку}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00048}00048\ \ \ \ \ \textcolor{keywordflow}{if}\ (argc\ ==\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00049}00049\ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{struct_client_params_aff610a6391da93b5c1c57a0ecfd7f428}{showHelp}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ params;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00051}00051\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00052}00052\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00053}00053\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{struct\ }option\ longOptions[]\ =\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}address"{}},\ required\_argument,\ \textcolor{keyword}{nullptr},\ \textcolor{charliteral}{'a'}\},}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}port"{}},\ required\_argument,\ \textcolor{keyword}{nullptr},\ \textcolor{charliteral}{'p'}\},}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}input"{}},\ required\_argument,\ \textcolor{keyword}{nullptr},\ \textcolor{charliteral}{'i'}\},}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}output"{}},\ required\_argument,\ \textcolor{keyword}{nullptr},\ \textcolor{charliteral}{'o'}\},}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}config"{}},\ required\_argument,\ \textcolor{keyword}{nullptr},\ \textcolor{charliteral}{'c'}\},}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}help"{}},\ no\_argument,\ \textcolor{keyword}{nullptr},\ \textcolor{charliteral}{'h'}\},}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \{\textcolor{keyword}{nullptr},\ 0,\ \textcolor{keyword}{nullptr},\ 0\}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00061}00061\ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00062}00062\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00063}00063\ \ \ \ \ \textcolor{comment}{//\ Сброс\ getopt}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00064}00064\ \ \ \ \ optind\ =\ 1;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00065}00065\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00066}00066\ \ \ \ \ \textcolor{keywordtype}{int}\ opt;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{while}\ ((opt\ =\ getopt\_long(argc,\ argv,\ \textcolor{stringliteral}{"{}a:p:i:o:c:h"{}},\ longOptions,\ \textcolor{keyword}{nullptr}))\ !=\ -\/1)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{switch}\ (opt)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \textcolor{charliteral}{'a'}:}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{struct_client_params_a65466ccb83414f52a8634f1f76a8d157}{serverAddress}}\ =\ optarg;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \textcolor{charliteral}{'p'}:}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{struct_client_params_a3cc31a62efc4616804064d29993638fa}{serverPort}}\ =\ atoi(optarg);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (params.\mbox{\hyperlink{struct_client_params_a3cc31a62efc4616804064d29993638fa}{serverPort}}\ <=\ 0\ ||\ params.\mbox{\hyperlink{struct_client_params_a3cc31a62efc4616804064d29993638fa}{serverPort}}\ >\ 65535)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Некорректный\ номер\ порта"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00077}00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \textcolor{charliteral}{'i'}:}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{struct_client_params_af2dd3cf9986a1308d8c759685960672e}{inputFile}}\ =\ optarg;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00081}00081\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \textcolor{charliteral}{'o'}:}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00082}00082\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{struct_client_params_aac6c51ec4058c660b54916d6cb2a697e}{outputFile}}\ =\ optarg;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00084}00084\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \textcolor{charliteral}{'c'}:}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00085}00085\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{struct_client_params_a66718871ae06fdcc603e7292a213c824}{authFile}}\ =\ optarg;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00086}00086\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00087}00087\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \textcolor{charliteral}{'h'}:}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00088}00088\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ params.\mbox{\hyperlink{struct_client_params_aff610a6391da93b5c1c57a0ecfd7f428}{showHelp}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00090}00090\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00091}00091\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Неизвестная\ опция\ командной\ строки"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00092}00092\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00093}00093\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00094}00094\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00095}00095\ \ \ \ \ \textcolor{comment}{//\ Проверка\ обязательных\ параметров}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00096}00096\ \ \ \ \ \textcolor{keywordflow}{if}\ (!params.\mbox{\hyperlink{struct_client_params_aff610a6391da93b5c1c57a0ecfd7f428}{showHelp}})\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00097}00097\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (params.\mbox{\hyperlink{struct_client_params_a65466ccb83414f52a8634f1f76a8d157}{serverAddress}}.empty())\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00098}00098\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Не\ указан\ адрес\ сервера\ (опция\ -\/a)"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00100}00100\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (params.\mbox{\hyperlink{struct_client_params_af2dd3cf9986a1308d8c759685960672e}{inputFile}}.empty())\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00101}00101\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Не\ указан\ входной\ файл\ (опция\ -\/i)"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00102}00102\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00103}00103\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (params.\mbox{\hyperlink{struct_client_params_aac6c51ec4058c660b54916d6cb2a697e}{outputFile}}.empty())\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00104}00104\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Не\ указан\ выходной\ файл\ (опция\ -\/o)"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00106}00106\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00107}00107\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00108}00108\ \ \ \ \ \textcolor{keywordflow}{return}\ params;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00109}00109\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00122}\mbox{\hyperlink{class_config_reader_a03d5920182e5305c1a2853e819414079}{00122}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_config_reader_a03d5920182e5305c1a2853e819414079}{ConfigReader::validateAuthFormat}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00123}00123\ \ \ \ \ \textcolor{keywordflow}{return}\ line.find(\textcolor{charliteral}{':'})\ !=\ string::npos;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00124}00124\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00125}00125\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00135}\mbox{\hyperlink{class_config_reader_a17bed15688b3c644fdde3afd66ee23e8}{00135}}\ \mbox{\hyperlink{struct_auth_data}{AuthData}}\ \mbox{\hyperlink{class_config_reader_a17bed15688b3c644fdde3afd66ee23e8}{ConfigReader::readAuthData}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00136}00136\ \ \ \ \ ifstream\ file(filename);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00137}00137\ \ \ \ \ \textcolor{keywordflow}{if}\ (!file.is\_open())\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00138}00138\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Не\ удалось\ открыть\ файл\ аутентификации:\ "{}}\ +\ filename);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00139}00139\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00140}00140\ \ \ \ \ \textcolor{keywordtype}{string}\ line;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00141}00141\ \ \ \ \ \textcolor{keywordflow}{if}\ (!getline(file,\ line))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00142}00142\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Файл\ аутентификации\ пуст:\ "{}}\ +\ filename);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00143}00143\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00144}00144\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_config_reader_a03d5920182e5305c1a2853e819414079}{validateAuthFormat}}(line))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00145}00145\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Некорректный\ формат\ файла\ аутентификации"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00146}00146\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00147}00147\ \ \ \ \ \mbox{\hyperlink{struct_auth_data}{AuthData}}\ auth;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00148}00148\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ colonPos\ =\ line.find(\textcolor{charliteral}{':'});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00149}00149\ \ \ \ \ auth.\mbox{\hyperlink{struct_auth_data_a915720008f798f2c5859b2c743f37d24}{setLogin}}(line.substr(0,\ colonPos));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00150}00150\ \ \ \ \ auth.\mbox{\hyperlink{struct_auth_data_a48b7ca835dc9b596c60140fd43c4efe8}{setPassword}}(line.substr(colonPos\ +\ 1));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00151}00151\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00152}00152\ \ \ \ \ \textcolor{keywordflow}{if}\ (auth.\mbox{\hyperlink{struct_auth_data_afb30b15839f8fb9287280274989f6458}{getLogin}}().empty()\ ||\ auth.\mbox{\hyperlink{struct_auth_data_a18777ba3e77ddf8788bcf7b39bbcf047}{getPassword}}().empty())\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00153}00153\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Логин\ или\ пароль\ не\ могут\ быть\ пустыми"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00154}00154\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00155}00155\ \ \ \ \ \textcolor{keywordflow}{return}\ auth;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00156}00156\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00157}00157\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00169}\mbox{\hyperlink{class_crypto_utils_a3dd0eacd9713e7fc64522a337a9ec18b}{00169}}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_crypto_utils_a3dd0eacd9713e7fc64522a337a9ec18b}{CryptoUtils::toUpperCase}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ str)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00170}00170\ \ \ \ \ \textcolor{keywordtype}{string}\ result\ =\ str;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00171}00171\ \ \ \ \ transform(result.begin(),\ result.end(),\ result.begin(),\ ::toupper);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00172}00172\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00173}00173\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00174}00174\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00184}\mbox{\hyperlink{class_crypto_utils_a752ae732fdc4ac552fe21d0819737240}{00184}}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_crypto_utils_a752ae732fdc4ac552fe21d0819737240}{CryptoUtils::ensureHexLength}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ hex,\ \textcolor{keywordtype}{size\_t}\ length)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00185}00185\ \ \ \ \ \textcolor{keywordtype}{string}\ result\ =\ hex;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00186}00186\ \ \ \ \ \textcolor{keywordflow}{while}\ (result.length()\ <\ length)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00187}00187\ \ \ \ \ \ \ \ \ result\ =\ \textcolor{stringliteral}{"{}0"{}}\ +\ result;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00188}00188\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00189}00189\ \ \ \ \ \textcolor{keywordflow}{if}\ (result.length()\ >\ length)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00190}00190\ \ \ \ \ \ \ \ \ result\ =\ result.substr(0,\ length);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00191}00191\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00192}00192\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00193}00193\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00194}00194\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00202}\mbox{\hyperlink{class_crypto_utils_af34b8d309dc2b31d6b8a67c01f700d46}{00202}}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_crypto_utils_af34b8d309dc2b31d6b8a67c01f700d46}{CryptoUtils::generateSalt}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00203}00203\ \ \ \ \ CPP::byte\ salt[\mbox{\hyperlink{client_8h_a6dd9f57b7232f55ac75ba2307d4ba7a0}{SALT\_BITS}}/8];}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00204}00204\ \ \ \ \ CPP::AutoSeededRandomPool\ prng;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00205}00205\ \ \ \ \ prng.GenerateBlock(salt,\ \textcolor{keyword}{sizeof}(salt));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00206}00206\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00207}00207\ \ \ \ \ \textcolor{keywordtype}{string}\ saltHex;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00208}00208\ \ \ \ \ CPP::ArraySource(salt,\ \textcolor{keyword}{sizeof}(salt),\ \textcolor{keyword}{true},}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00209}00209\ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}\ CPP::HexEncoder(}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00210}00210\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}\ CPP::StringSink(saltHex)));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00211}00211\ \ \ \ \ \textcolor{comment}{//\ Проверка\ длины\ строки}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00212}00212\ \ \ \ \ saltHex\ =\ \mbox{\hyperlink{class_crypto_utils_a752ae732fdc4ac552fe21d0819737240}{ensureHexLength}}(saltHex,\ \mbox{\hyperlink{client_8h_ad7ba6d98281306e41e8126b2cd16d2bd}{SALT\_HEX\_LEN}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00213}00213\ \ \ \ \ saltHex\ =\ \mbox{\hyperlink{class_crypto_utils_a3dd0eacd9713e7fc64522a337a9ec18b}{toUpperCase}}(saltHex);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00214}00214\ \ \ \ \ \textcolor{keywordflow}{return}\ saltHex;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00215}00215\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00216}00216\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00226}\mbox{\hyperlink{class_crypto_utils_a3ceea00fb66028a0fcc190cad2e1be8d}{00226}}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_crypto_utils_a3ceea00fb66028a0fcc190cad2e1be8d}{CryptoUtils::computeSHA224}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ saltHex,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ password)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00227}00227\ \ \ \ \ \textcolor{comment}{//\ Конкатенация\ соли\ и\ пароля}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00228}00228\ \ \ \ \ \textcolor{keywordtype}{string}\ message\ =\ saltHex\ +\ password;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00229}00229\ \ \ \ \ CPP::SHA224\ sha224;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00230}00230\ \ \ \ \ \textcolor{keywordtype}{string}\ hashHex;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00231}00231\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00232}00232\ \ \ \ \ CPP::StringSource(message,\ \textcolor{keyword}{true},}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00233}00233\ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}\ CPP::HashFilter(sha224,}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00234}00234\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}\ CPP::HexEncoder(}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00235}00235\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{new}\ CPP::StringSink(hashHex))));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00236}00236\ \ \ \ \ \textcolor{comment}{//\ Преобразуем\ в\ верхний\ регистр}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00237}00237\ \ \ \ \ hashHex\ =\ \mbox{\hyperlink{class_crypto_utils_a3dd0eacd9713e7fc64522a337a9ec18b}{toUpperCase}}(hashHex);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00238}00238\ \ \ \ \ \textcolor{keywordflow}{return}\ hashHex;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00239}00239\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00240}00240\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00252}\mbox{\hyperlink{class_file_reader_ae4ef8482160e93abe294c65bfdae5c50}{00252}}\ vector<int64\_t>\ \mbox{\hyperlink{class_file_reader_ae4ef8482160e93abe294c65bfdae5c50}{FileReader::parseVector}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00253}00253\ \ \ \ \ vector<int64\_t>\ result;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00254}00254\ \ \ \ \ istringstream\ iss(line);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00255}00255\ \ \ \ \ int64\_t\ value;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00256}00256\ \ \ \ \ \textcolor{keywordflow}{while}\ (iss\ >>\ value)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00257}00257\ \ \ \ \ \ \ \ \ result.push\_back(value);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00258}00258\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00259}00259\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00260}00260\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00261}00261\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00267}\mbox{\hyperlink{class_file_reader_a5cc6018e70915c0a4bc15e81678c5504}{00267}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_file_reader_a5cc6018e70915c0a4bc15e81678c5504}{FileReader::validateFileFormat}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00268}00268\ \ \ \ \ ifstream\ file(filename);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00269}00269\ \ \ \ \ \textcolor{keywordflow}{return}\ file.is\_open();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00270}00270\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00271}00271\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00282}\mbox{\hyperlink{class_file_reader_a300f18968e27057f3be98a00a3038272}{00282}}\ \mbox{\hyperlink{struct_vector_data}{VectorData}}\ \mbox{\hyperlink{class_file_reader_a300f18968e27057f3be98a00a3038272}{FileReader::readVectors}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00283}00283\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_file_reader_a5cc6018e70915c0a4bc15e81678c5504}{validateFileFormat}}(filename))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00284}00284\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Не\ удалось\ открыть\ входной\ файл:\ "{}}\ +\ filename);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00285}00285\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00286}00286\ \ \ \ \ ifstream\ file(filename);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00287}00287\ \ \ \ \ \textcolor{keywordflow}{if}\ (!file.is\_open())\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00288}00288\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Не\ удалось\ открыть\ входной\ файл:\ "{}}\ +\ filename);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00289}00289\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00290}00290\ \ \ \ \ \mbox{\hyperlink{struct_vector_data}{VectorData}}\ data;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00291}00291\ \ \ \ \ \textcolor{comment}{//\ Читаем\ количество\ векторов}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00292}00292\ \ \ \ \ uint32\_t\ vectorCount;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00293}00293\ \ \ \ \ \textcolor{keywordflow}{if}\ (!(file\ >>\ vectorCount))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00294}00294\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Ошибка\ чтения\ количества\ векторов"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00295}00295\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00296}00296\ \ \ \ \ \textcolor{comment}{//\ Пропускаем\ символ\ новой\ строки\ после\ числа}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00297}00297\ \ \ \ \ file.ignore(numeric\_limits<streamsize>::max(),\ \textcolor{charliteral}{'\(\backslash\)n'});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00298}00298\ \ \ \ \ \textcolor{comment}{//\ Читаем\ каждый\ вектор}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00299}00299\ \ \ \ \ \textcolor{keywordflow}{for}\ (uint32\_t\ i\ =\ 0;\ i\ <\ vectorCount;\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00300}00300\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ line;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00301}00301\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!getline(file,\ line))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00302}00302\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Ошибка\ чтения\ вектора\ "{}}\ +\ to\_string(i+1));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00303}00303\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00304}00304\ \ \ \ \ \ \ \ \ istringstream\ iss(line);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00305}00305\ \ \ \ \ \ \ \ \ uint32\_t\ vectorSize;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00306}00306\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!(iss\ >>\ vectorSize))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00307}00307\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Ошибка\ чтения\ размера\ вектора\ "{}}\ +\ to\_string(i+1));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00308}00308\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00309}00309\ \ \ \ \ \ \ \ \ vector<int64\_t>\ currentVector;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00310}00310\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (uint32\_t\ j\ =\ 0;\ j\ <\ vectorSize;\ ++j)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00311}00311\ \ \ \ \ \ \ \ \ \ \ \ \ int64\_t\ value;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00312}00312\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!(iss\ >>\ value))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00313}00313\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Ошибка\ чтения\ элемента\ вектора\ "{}}\ +\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00314}00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to\_string(i+1)\ +\ \textcolor{stringliteral}{"{},\ элемент\ "{}}\ +\ to\_string(j+1));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00315}00315\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00316}00316\ \ \ \ \ \ \ \ \ \ \ \ \ currentVector.push\_back(value);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00317}00317\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00318}00318\ \ \ \ \ \ \ \ \ data.\mbox{\hyperlink{struct_vector_data_a626baaff19f10124d25d186cb341005f}{addVector}}(currentVector);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00319}00319\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00320}00320\ \ \ \ \ \textcolor{keywordflow}{return}\ data;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00321}00321\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00322}00322\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00334}\mbox{\hyperlink{class_result_writer_a81221f4466414983c9ffdae7ed7f092d}{00334}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_result_writer_a81221f4466414983c9ffdae7ed7f092d}{ResultWriter::writeLittleEndian}}(uint32\_t\ value,\ ofstream\&\ file)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00335}00335\ \ \ \ \ uint32\_t\ leValue\ =\ htole32(value);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00336}00336\ \ \ \ \ file.write(\textcolor{keyword}{reinterpret\_cast<}\textcolor{keyword}{const\ }\textcolor{keywordtype}{char}*\textcolor{keyword}{>}(\&leValue),\ \textcolor{keyword}{sizeof}(leValue));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00337}00337\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00338}00338\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00346}\mbox{\hyperlink{class_result_writer_a167a08fece5b3d81115ebac7681a84d2}{00346}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_result_writer_a81221f4466414983c9ffdae7ed7f092d}{ResultWriter::writeLittleEndian}}(int64\_t\ value,\ ofstream\&\ file)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00347}00347\ \ \ \ \ uint64\_t\ leValue\ =\ htole64(\textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(value));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00348}00348\ \ \ \ \ file.write(\textcolor{keyword}{reinterpret\_cast<}\textcolor{keyword}{const\ }\textcolor{keywordtype}{char}*\textcolor{keyword}{>}(\&leValue),\ \textcolor{keyword}{sizeof}(leValue));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00349}00349\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00350}00350\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00361}\mbox{\hyperlink{class_result_writer_a4084f5dfdefd4c80c514e36c9c187364}{00361}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_result_writer_a4084f5dfdefd4c80c514e36c9c187364}{ResultWriter::writeResults}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename,\ \textcolor{keyword}{const}\ vector<int64\_t>\&\ results)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00362}00362\ \ \ \ \ ofstream\ file(filename,\ ios::binary);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00363}00363\ \ \ \ \ \textcolor{keywordflow}{if}\ (!file.is\_open())\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00364}00364\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Не\ удалось\ создать\ выходной\ файл:\ "{}}\ +\ filename);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00365}00365\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00366}00366\ \ \ \ \ \textcolor{comment}{//\ Запись\ количества\ результатов\ (little-\/endian)}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00367}00367\ \ \ \ \ \mbox{\hyperlink{class_result_writer_a81221f4466414983c9ffdae7ed7f092d}{writeLittleEndian}}(\textcolor{keyword}{static\_cast<}uint32\_t\textcolor{keyword}{>}(results.size()),\ file);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00368}00368\ \ \ \ \ \textcolor{comment}{//\ Запись\ результатов\ (little-\/endian)}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00369}00369\ \ \ \ \ \textcolor{keywordflow}{for}\ (int64\_t\ result\ :\ results)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00370}00370\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_result_writer_a81221f4466414983c9ffdae7ed7f092d}{writeLittleEndian}}(result,\ file);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00371}00371\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00372}00372\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00373}00373\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00383}\mbox{\hyperlink{class_network_client_ac3e6334ffae912c14087fb58072c03d1}{00383}}\ \mbox{\hyperlink{class_network_client_ac3e6334ffae912c14087fb58072c03d1}{NetworkClient::NetworkClient}}()\ :\ sock(-\/1)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00384}00384\ \ \ \ \ \mbox{\hyperlink{class_network_client_a3bea1a7afadb7e111d1e3661df835f26}{timeout}}.tv\_sec\ =\ 60;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00385}00385\ \ \ \ \ \mbox{\hyperlink{class_network_client_a3bea1a7afadb7e111d1e3661df835f26}{timeout}}.tv\_usec\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00386}00386\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00387}00387\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00393}\mbox{\hyperlink{class_network_client_ab82fb597494c89b4a7ba9fd0d4b659c4}{00393}}\ \mbox{\hyperlink{class_network_client_ab82fb597494c89b4a7ba9fd0d4b659c4}{NetworkClient::\string~NetworkClient}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00394}00394\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}\ !=\ -\/1)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00395}00395\ \ \ \ \ \ \ \ \ close(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00396}00396\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00397}00397\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00398}00398\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00406}\mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{00406}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{NetworkClient::handleNetworkError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ error)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00407}00407\ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(error\ +\ \textcolor{stringliteral}{"{}:\ "{}}\ +\ \textcolor{keywordtype}{string}(strerror(errno)));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00408}00408\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00409}00409\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00416}\mbox{\hyperlink{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad}{00416}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad}{NetworkClient::sendLittleEndian}}(uint32\_t\ value,\ \textcolor{keywordtype}{int}\ sock)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00417}00417\ \ \ \ \ uint32\_t\ leValue\ =\ htole32(value);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00418}00418\ \ \ \ \ ssize\_t\ sent\ =\ send(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}},\ \&leValue,\ \textcolor{keyword}{sizeof}(leValue),\ 0);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00419}00419\ \ \ \ \ \textcolor{keywordflow}{return}\ sent\ ==\ \textcolor{keyword}{sizeof}(leValue);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00420}00420\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00421}00421\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00428}\mbox{\hyperlink{class_network_client_a6b3d3230db60e8eda4811cd8df3d55bc}{00428}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad}{NetworkClient::sendLittleEndian}}(int64\_t\ value,\ \textcolor{keywordtype}{int}\ sock)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00429}00429\ \ \ \ \ uint64\_t\ leValue\ =\ htole64(\textcolor{keyword}{static\_cast<}uint64\_t\textcolor{keyword}{>}(value));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00430}00430\ \ \ \ \ ssize\_t\ sent\ =\ send(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}},\ \&leValue,\ \textcolor{keyword}{sizeof}(leValue),\ 0);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00431}00431\ \ \ \ \ \textcolor{keywordflow}{return}\ sent\ ==\ \textcolor{keyword}{sizeof}(leValue);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00432}00432\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00433}00433\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00440}\mbox{\hyperlink{class_network_client_a059a03df70e410a07ab570a06c7c7d1d}{00440}}\ int64\_t\ \mbox{\hyperlink{class_network_client_a059a03df70e410a07ab570a06c7c7d1d}{NetworkClient::receiveLittleEndianInt64}}(\textcolor{keywordtype}{int}\ sock)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00441}00441\ \ \ \ \ uint64\_t\ leResult;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00442}00442\ \ \ \ \ ssize\_t\ bytesReceived\ =\ recv(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}},\ \&leResult,\ \textcolor{keyword}{sizeof}(leResult),\ 0);\ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00443}00443\ \ \ \ \ \textcolor{keywordflow}{if}\ (bytesReceived\ <\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00444}00444\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handleNetworkError}}(\textcolor{stringliteral}{"{}Ошибка\ приема\ данных"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00445}00445\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00446}00446\ \ \ \ \ \textcolor{keywordflow}{if}\ (bytesReceived\ !=\ \textcolor{keyword}{sizeof}(leResult))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00447}00447\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Неполный\ результат:\ получено\ "{}}\ +\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00448}00448\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to\_string(bytesReceived)\ +\ \textcolor{stringliteral}{"{}\ байт\ из\ "{}}\ +\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00449}00449\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to\_string(\textcolor{keyword}{sizeof}(leResult)));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00450}00450\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00451}00451\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}int64\_t\textcolor{keyword}{>}(le64toh(leResult));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00452}00452\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00453}00453\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00464}\mbox{\hyperlink{class_network_client_a8c7aaa25893d526c2874abecf5228154}{00464}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_network_client_a8c7aaa25893d526c2874abecf5228154}{NetworkClient::connectToServer}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ address,\ \textcolor{keywordtype}{int}\ port)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00465}00465\ \ \ \ \ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}\ =\ socket(AF\_INET,\ SOCK\_STREAM,\ 0);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00466}00466\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}\ <\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00467}00467\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handleNetworkError}}(\textcolor{stringliteral}{"{}Ошибка\ создания\ сокета"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00468}00468\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00469}00469\ \ \ \ \ \textcolor{comment}{//\ Установка\ таймаута\ на\ прием\ данных}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00470}00470\ \ \ \ \ \textcolor{keywordflow}{if}\ (setsockopt(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}},\ SOL\_SOCKET,\ SO\_RCVTIMEO,\ \&\mbox{\hyperlink{class_network_client_a3bea1a7afadb7e111d1e3661df835f26}{timeout}},\ \textcolor{keyword}{sizeof}(\mbox{\hyperlink{class_network_client_a3bea1a7afadb7e111d1e3661df835f26}{timeout}}))\ <\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00471}00471\ \ \ \ \ \ \ \ \ close(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00472}00472\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00473}00473\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handleNetworkError}}(\textcolor{stringliteral}{"{}Ошибка\ установки\ таймаута"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00474}00474\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00475}00475\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00476}00476\ \ \ \ \ \textcolor{keyword}{struct\ }sockaddr\_in\ serverAddr;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00477}00477\ \ \ \ \ memset(\&serverAddr,\ 0,\ \textcolor{keyword}{sizeof}(serverAddr));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00478}00478\ \ \ \ \ serverAddr.sin\_family\ =\ AF\_INET;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00479}00479\ \ \ \ \ serverAddr.sin\_port\ =\ htons(port);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00480}00480\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00481}00481\ \ \ \ \ \textcolor{comment}{//\ Преобразование\ адреса}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00482}00482\ \ \ \ \ \textcolor{keywordflow}{if}\ (inet\_pton(AF\_INET,\ address.c\_str(),\ \&serverAddr.sin\_addr)\ <=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00483}00483\ \ \ \ \ \ \ \ \ close(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00484}00484\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00485}00485\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Некорректный\ адрес\ сервера:\ "{}}\ +\ address);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00486}00486\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00487}00487\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00488}00488\ \ \ \ \ \textcolor{comment}{//\ Установка\ соединения}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00489}00489\ \ \ \ \ \textcolor{keywordflow}{if}\ (connect(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}},\ (\textcolor{keyword}{struct}\ sockaddr*)\&serverAddr,\ \textcolor{keyword}{sizeof}(serverAddr))\ <\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00490}00490\ \ \ \ \ \ \ \ \ close(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00491}00491\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00492}00492\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handleNetworkError}}(\textcolor{stringliteral}{"{}Ошибка\ подключения\ к\ серверу"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00493}00493\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00494}00494\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00495}00495\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00496}00496\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00512}\mbox{\hyperlink{class_network_client_ad20d3f6b798f243b45c319e6f0edd6e5}{00512}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_network_client_ad20d3f6b798f243b45c319e6f0edd6e5}{NetworkClient::authenticate}}(\textcolor{keywordtype}{int}\ sock,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ login,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ password)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00513}00513\ \ \ \ \ \textcolor{comment}{//\ Генерация\ соли}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00514}00514\ \ \ \ \ \textcolor{keywordtype}{string}\ saltHex\ =\ \mbox{\hyperlink{class_crypto_utils_af34b8d309dc2b31d6b8a67c01f700d46}{CryptoUtils::generateSalt}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00515}00515\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\ \ Соль:\ "{}}\ <<\ saltHex\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00516}00516\ \ \ \ \ \textcolor{comment}{//\ Вычисление\ хэша}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00517}00517\ \ \ \ \ \textcolor{keywordtype}{string}\ hashHex\ =\ \mbox{\hyperlink{class_crypto_utils_a3ceea00fb66028a0fcc190cad2e1be8d}{CryptoUtils::computeSHA224}}(saltHex,\ password);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00518}00518\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\ \ Хэш:\ "{}}\ <<\ hashHex\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00519}00519\ \ \ \ \ \textcolor{comment}{//\ Формирование\ сообщения\ аутентификации}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00520}00520\ \ \ \ \ \textcolor{keywordtype}{string}\ authMessage\ =\ login\ +\ saltHex\ +\ hashHex;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00521}00521\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\ \ Сообщение\ аутентификации:\ "{}}\ <<\ authMessage\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00522}00522\ \ \ \ \ \textcolor{comment}{//\ Отправка\ сообщения}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00523}00523\ \ \ \ \ ssize\_t\ sent\ =\ send(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}},\ authMessage.c\_str(),\ authMessage.length(),\ 0);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00524}00524\ \ \ \ \ \textcolor{keywordflow}{if}\ (sent\ <\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00525}00525\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handleNetworkError}}(\textcolor{stringliteral}{"{}Ошибка\ отправки\ аутентификационного\ сообщения"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00526}00526\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00527}00527\ \ \ \ \ \textcolor{comment}{//\ Получение\ ответа\ от\ сервера}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00528}00528\ \ \ \ \ \textcolor{keywordtype}{char}\ response[4]\ =\ \{0\};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00529}00529\ \ \ \ \ ssize\_t\ bytesReceived\ =\ recv(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}},\ response,\ 3,\ 0);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00530}00530\ \ \ \ \ \textcolor{keywordflow}{if}\ (bytesReceived\ <\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00531}00531\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handleNetworkError}}(\textcolor{stringliteral}{"{}Ошибка\ получения\ ответа\ аутентификации"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00532}00532\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00533}00533\ \ \ \ \ response[bytesReceived]\ =\ \textcolor{charliteral}{'\(\backslash\)0'};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00534}00534\ \ \ \ \ \textcolor{keywordflow}{return}\ string(response)\ ==\ \textcolor{stringliteral}{"{}OK"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00535}00535\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00536}00536\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00552}\mbox{\hyperlink{class_network_client_a05f153d1ee4d3698193aa3ea756ad136}{00552}}\ vector<int64\_t>\ \mbox{\hyperlink{class_network_client_a05f153d1ee4d3698193aa3ea756ad136}{NetworkClient::exchangeData}}(\textcolor{keywordtype}{int}\ sock,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_vector_data}{VectorData}}\&\ vectors)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00553}00553\ \ \ \ \ vector<int64\_t>\ results;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00554}00554\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00555}00555\ \ \ \ \ \textcolor{comment}{//\ Отправка\ количества\ векторов\ (little-\/endian)}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00556}00556\ \ \ \ \ uint32\_t\ vectorCount\ =\ vectors.\mbox{\hyperlink{struct_vector_data_a0a0df296f2826beb961bf43201e50085}{getVectorCount}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00557}00557\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\ \ Отправка\ количества\ векторов:\ "{}}\ <<\ vectorCount\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00558}00558\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ (little-\/endian:\ 0x"{}}\ <<\ hex\ <<\ htole32(vectorCount)\ <<\ dec\ <<\ \textcolor{stringliteral}{"{})\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00559}00559\ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad}{sendLittleEndian}}(vectorCount,\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00560}00560\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handleNetworkError}}(\textcolor{stringliteral}{"{}Ошибка\ отправки\ количества\ векторов"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00561}00561\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00562}00562\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00563}00563\ \ \ \ \ \textcolor{comment}{//\ Отправка\ каждого\ вектора}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00564}00564\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ vectorCount;\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00565}00565\ \ \ \ \ \ \ \ \ vector<int64\_t>\ currentVector\ =\ vectors.\mbox{\hyperlink{struct_vector_data_a090941ac09297d634171de854f0a67f3}{getVector}}(i);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00566}00566\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00567}00567\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Отправка\ размера\ вектора\ (little-\/endian)}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00568}00568\ \ \ \ \ \ \ \ \ uint32\_t\ vectorSize\ =\ currentVector.size();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00569}00569\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\ \ Вектор\ "{}}\ <<\ (i+1)\ <<\ \textcolor{stringliteral}{"{},\ размер:\ "{}}\ <<\ vectorSize}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00570}00570\ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ (little-\/endian:\ 0x"{}}\ <<\ hex\ <<\ htole32(vectorSize)\ <<\ dec\ <<\ \textcolor{stringliteral}{"{})\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00571}00571\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00572}00572\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad}{sendLittleEndian}}(vectorSize,\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00573}00573\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handleNetworkError}}(\textcolor{stringliteral}{"{}Ошибка\ отправки\ размера\ вектора\ "{}}\ +\ to\_string(i+1));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00574}00574\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00575}00575\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00576}00576\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Отправка\ значений\ вектора\ (little-\/endian\ для\ каждого\ элемента)}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00577}00577\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (int64\_t\ value\ :\ currentVector)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00578}00578\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad}{sendLittleEndian}}(value,\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00579}00579\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handleNetworkError}}(\textcolor{stringliteral}{"{}Ошибка\ отправки\ значения\ вектора\ "{}}\ +\ to\_string(i+1));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00580}00580\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00581}00581\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00582}00582\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00583}00583\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Получение\ результата\ в\ little-\/endian}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00584}00584\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00585}00585\ \ \ \ \ \ \ \ \ \ \ \ \ int64\_t\ result\ =\ \mbox{\hyperlink{class_network_client_a059a03df70e410a07ab570a06c7c7d1d}{receiveLittleEndianInt64}}(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00586}00586\ \ \ \ \ \ \ \ \ \ \ \ \ results.push\_back(result);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00587}00587\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\ \ Получен\ результат\ для\ вектора\ "{}}\ <<\ (i+1)\ <<\ \textcolor{stringliteral}{"{}:\ "{}}\ <<\ result\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00588}00588\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ runtime\_error\&\ e)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00589}00589\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Ошибка\ получения\ результата\ для\ вектора\ "{}}\ +\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00590}00590\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ to\_string(i+1)\ +\ \textcolor{stringliteral}{"{}:\ "{}}\ +\ e.what());}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00591}00591\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00592}00592\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00593}00593\ \ \ \ \ \textcolor{keywordflow}{return}\ results;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00594}00594\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00595}00595\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00600}\mbox{\hyperlink{class_network_client_a1c4850d6719e32118d9123851fdb59d2}{00600}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_network_client_a1c4850d6719e32118d9123851fdb59d2}{NetworkClient::closeConnection}}(\textcolor{keywordtype}{int}\ sock)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00601}00601\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}\ !=\ -\/1)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00602}00602\ \ \ \ \ \ \ \ \ close(\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00603}00603\ \ \ \ \ \ \ \ \ this-\/>sock\ =\ -\/1;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00604}00604\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00605}00605\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00606}00606\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00615}\mbox{\hyperlink{class_error_handler_a24e77dcffcbb0e114e5245c9f074ee18}{00615}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_error_handler_a24e77dcffcbb0e114e5245c9f074ee18}{ErrorHandler::handleFileError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ error)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00616}00616\ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Ошибка\ файла:\ "{}}\ <<\ error\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00617}00617\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00618}00618\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00623}\mbox{\hyperlink{class_error_handler_a303c47f8c0dc1fa309a37397ccd329c1}{00623}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_error_handler_a303c47f8c0dc1fa309a37397ccd329c1}{ErrorHandler::handleNetworkError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ error)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00624}00624\ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Ошибка\ сети:\ "{}}\ <<\ error\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00625}00625\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00626}00626\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00631}\mbox{\hyperlink{class_error_handler_af74c9480b589bd20bc8803e55a7fdddd}{00631}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_error_handler_af74c9480b589bd20bc8803e55a7fdddd}{ErrorHandler::handleAuthenticationError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ error)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00632}00632\ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Ошибка\ аутентификации:\ "{}}\ <<\ error\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00633}00633\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00634}00634\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00639}\mbox{\hyperlink{class_error_handler_a7b5f30d88baf384d7d3a109710c5d4d7}{00639}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_error_handler_a7b5f30d88baf384d7d3a109710c5d4d7}{ErrorHandler::handleGenericError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ error)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00640}00640\ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Ошибка:\ "{}}\ <<\ error\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00641}00641\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00642}00642\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00647}\mbox{\hyperlink{class_error_handler_a8c1422e15c5f057d7a49f7b4ec454754}{00647}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_error_handler_a8c1422e15c5f057d7a49f7b4ec454754}{ErrorHandler::logError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ message)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00648}00648\ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}[ERROR]\ "{}}\ <<\ message\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00649}00649\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00650}00650\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00660}\mbox{\hyperlink{class_client_application_a34e2cbd364af40eb1921cf52fa6d2852}{00660}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_client_application_a34e2cbd364af40eb1921cf52fa6d2852}{ClientApplication::initialize}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00661}00661\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Клиент\ запущен\ с\ параметрами:\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00662}00662\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ Сервер:\ "{}}\ <<\ \mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_a4e26e631daf2e7a57cc044ff3bf8bb00}{getServerAddress}}()\ <<\ \textcolor{stringliteral}{"{}:"{}}\ <<\ \mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_aa3a4993c1b0b77f35e9a8b6aae5cd44a}{getServerPort}}()\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00663}00663\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ Входной\ файл:\ "{}}\ <<\ \mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_a7d834403f0a5e6249e88382d976709f5}{getInputFile}}()\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00664}00664\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ Выходной\ файл:\ "{}}\ <<\ \mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_aa6bce0dce19324598d4b08be945edc4c}{getOutputFile}}()\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00665}00665\ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ Файл\ аутентификации:\ "{}}\ <<\ \mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_a4251ffa0dc5495aa72d4420f0f2bd925}{getAuthFile}}()\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00666}00666\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00667}00667\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00675}\mbox{\hyperlink{class_client_application_a53cb38bb382e5498e9411093aa164b3e}{00675}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_client_application_a53cb38bb382e5498e9411093aa164b3e}{ClientApplication::processAuthentication}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00676}00676\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Чтение\ данных\ аутентификации...\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00677}00677\ \ \ \ \ \mbox{\hyperlink{class_client_application_a74b84e40be2c011fc119daebad0fa4f4}{authData}}\ =\ \mbox{\hyperlink{class_config_reader_a17bed15688b3c644fdde3afd66ee23e8}{ConfigReader::readAuthData}}(\mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_a4251ffa0dc5495aa72d4420f0f2bd925}{getAuthFile}}());}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00678}00678\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\ \ Логин:\ "{}}\ <<\ \mbox{\hyperlink{class_client_application_a74b84e40be2c011fc119daebad0fa4f4}{authData}}.\mbox{\hyperlink{struct_auth_data_afb30b15839f8fb9287280274989f6458}{getLogin}}()\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00679}00679\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00680}00680\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00692}\mbox{\hyperlink{class_client_application_a633399ac868bea6823ecf18466a741e6}{00692}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_client_application_a633399ac868bea6823ecf18466a741e6}{ClientApplication::processDataExchange}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00693}00693\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Чтение\ векторов\ из\ файла...\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00694}00694\ \ \ \ \ \mbox{\hyperlink{class_client_application_a226d78be67ad711e1598b6a32d70e3f3}{vectors}}\ =\ \mbox{\hyperlink{class_file_reader_a300f18968e27057f3be98a00a3038272}{FileReader::readVectors}}(\mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_a7d834403f0a5e6249e88382d976709f5}{getInputFile}}());}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00695}00695\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Прочитано\ векторов:\ "{}}\ <<\ \mbox{\hyperlink{class_client_application_a226d78be67ad711e1598b6a32d70e3f3}{vectors}}.\mbox{\hyperlink{struct_vector_data_a0a0df296f2826beb961bf43201e50085}{getVectorCount}}()\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00696}00696\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{class_client_application_a226d78be67ad711e1598b6a32d70e3f3}{vectors}}.\mbox{\hyperlink{struct_vector_data_a0a0df296f2826beb961bf43201e50085}{getVectorCount}}();\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00697}00697\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\ \ Вектор\ "{}}\ <<\ (i+1)\ <<\ \textcolor{stringliteral}{"{}:\ "{}}\ <<\ \mbox{\hyperlink{class_client_application_a226d78be67ad711e1598b6a32d70e3f3}{vectors}}.\mbox{\hyperlink{struct_vector_data_a090941ac09297d634171de854f0a67f3}{getVector}}(i).size()\ <<\ \textcolor{stringliteral}{"{}\ элементов\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00698}00698\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00699}00699\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nПодключение\ к\ серверу...\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00700}00700\ \ \ \ \ \mbox{\hyperlink{class_network_client}{NetworkClient}}\ networkClient;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00701}00701\ \ \ \ \ \textcolor{keywordtype}{int}\ sock\ =\ networkClient.\mbox{\hyperlink{class_network_client_a8c7aaa25893d526c2874abecf5228154}{connectToServer}}(\mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_a4e26e631daf2e7a57cc044ff3bf8bb00}{getServerAddress}}(),\ \mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_aa3a4993c1b0b77f35e9a8b6aae5cd44a}{getServerPort}}());}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00702}00702\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Соединение\ установлено\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00703}00703\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00704}00704\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Аутентификация...\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00705}00705\ \ \ \ \ \textcolor{keywordflow}{if}\ (!networkClient.\mbox{\hyperlink{class_network_client_ad20d3f6b798f243b45c319e6f0edd6e5}{authenticate}}(sock,\ \mbox{\hyperlink{class_client_application_a74b84e40be2c011fc119daebad0fa4f4}{authData}}.\mbox{\hyperlink{struct_auth_data_afb30b15839f8fb9287280274989f6458}{getLogin}}(),\ \mbox{\hyperlink{class_client_application_a74b84e40be2c011fc119daebad0fa4f4}{authData}}.\mbox{\hyperlink{struct_auth_data_a18777ba3e77ddf8788bcf7b39bbcf047}{getPassword}}()))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00706}00706\ \ \ \ \ \ \ \ \ networkClient.\mbox{\hyperlink{class_network_client_a1c4850d6719e32118d9123851fdb59d2}{closeConnection}}(sock);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00707}00707\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Ошибка\ аутентификации:\ сервер\ вернул\ ERR"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00708}00708\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00709}00709\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Аутентификация\ успешна\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00710}00710\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00711}00711\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Отправка\ данных\ на\ сервер...\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00712}00712\ \ \ \ \ \mbox{\hyperlink{class_client_application_a2762b48d700c098eeaceaafdbdd8686d}{results}}\ =\ networkClient.\mbox{\hyperlink{class_network_client_a05f153d1ee4d3698193aa3ea756ad136}{exchangeData}}(sock,\ \mbox{\hyperlink{class_client_application_a226d78be67ad711e1598b6a32d70e3f3}{vectors}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00713}00713\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Получено\ результатов:\ "{}}\ <<\ \mbox{\hyperlink{class_client_application_a2762b48d700c098eeaceaafdbdd8686d}{results}}.size()\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00714}00714\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00715}00715\ \ \ \ \ networkClient.\mbox{\hyperlink{class_network_client_a1c4850d6719e32118d9123851fdb59d2}{closeConnection}}(sock);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00716}00716\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nСоединение\ закрыто\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00717}00717\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00718}00718\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00725}\mbox{\hyperlink{class_client_application_aa45b54ecf3ae919abc91c66e7950822a}{00725}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_client_application_aa45b54ecf3ae919abc91c66e7950822a}{ClientApplication::saveResults}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00726}00726\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Запись\ результатов\ в\ файл...\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00727}00727\ \ \ \ \ \mbox{\hyperlink{class_result_writer_a4084f5dfdefd4c80c514e36c9c187364}{ResultWriter::writeResults}}(\mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_aa6bce0dce19324598d4b08be945edc4c}{getOutputFile}}(),\ \mbox{\hyperlink{class_client_application_a2762b48d700c098eeaceaafdbdd8686d}{results}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00728}00728\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Результаты\ записаны\ в:\ "{}}\ <<\ \mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_aa6bce0dce19324598d4b08be945edc4c}{getOutputFile}}()\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00729}00729\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00730}00730\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00737}\mbox{\hyperlink{class_client_application_a7acc1fca1e78ada09d67d0090f9bf627}{00737}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_client_application_a7acc1fca1e78ada09d67d0090f9bf627}{ClientApplication::cleanup}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00738}00738\ \ \ \ \ \textcolor{comment}{//\ Очистка\ ресурсов\ при\ необходимости}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00739}00739\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00740}00740\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00759}\mbox{\hyperlink{class_client_application_abb369b98f6b77c6b8546339bd335265f}{00759}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_client_application_abb369b98f6b77c6b8546339bd335265f}{ClientApplication::run}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[])\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00760}00760\ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00761}00761\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Разбор\ параметров\ командной\ строки}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00762}00762\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}\ =\ \mbox{\hyperlink{class_command_line_parser_a869c8a33f53ef16879ba6ee3216f5081}{CommandLineParser::parse}}(argc,\ argv);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00763}00763\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Показать\ справку,\ если\ запрошено}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00764}00764\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}.\mbox{\hyperlink{struct_client_params_aa3b9e7f5f86449ff920fa349d938f768}{isShowHelp}}()\ ||\ argc\ ==\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00765}00765\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_command_line_parser_a76e2abf41fa34c49629b1f90f25d4b6f}{CommandLineParser::showHelp}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00766}00766\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00767}00767\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00768}00768\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00769}00769\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_client_application_a34e2cbd364af40eb1921cf52fa6d2852}{initialize}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00770}00770\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_client_application_a53cb38bb382e5498e9411093aa164b3e}{processAuthentication}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00771}00771\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_client_application_a633399ac868bea6823ecf18466a741e6}{processDataExchange}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00772}00772\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_client_application_aa45b54ecf3ae919abc91c66e7950822a}{saveResults}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00773}00773\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_client_application_a7acc1fca1e78ada09d67d0090f9bf627}{cleanup}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00774}00774\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Вывод\ результатов}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00775}00775\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nРезультаты\ вычислений:\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00776}00776\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ \mbox{\hyperlink{class_client_application_a2762b48d700c098eeaceaafdbdd8686d}{results}}.size();\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00777}00777\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\ \ Вектор\ "{}}\ <<\ (i+1)\ <<\ \textcolor{stringliteral}{"{}:\ "{}}\ <<\ \mbox{\hyperlink{class_client_application_a2762b48d700c098eeaceaafdbdd8686d}{results}}[i]\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00778}00778\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00779}00779\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)nРабота\ клиента\ завершена\ успешно!\(\backslash\)n"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00780}00780\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00781}00781\ \ \ \ \ \}\ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ exception\&\ e)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00782}00782\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_error_handler_a7b5f30d88baf384d7d3a109710c5d4d7}{ErrorHandler::handleGenericError}}(e.what());}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00783}00783\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00784}00784\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00785}00785\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00786}00786\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00796}00796\ \textcolor{preprocessor}{\#ifndef\ UNIT\_TEST}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00797}\mbox{\hyperlink{client_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{00797}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{client_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{main}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[])\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00798}00798\ \ \ \ \ \mbox{\hyperlink{class_client_application}{ClientApplication}}\ app;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00799}00799\ \ \ \ \ \textcolor{keywordflow}{return}\ app.\mbox{\hyperlink{class_client_application_abb369b98f6b77c6b8546339bd335265f}{run}}(argc,\ argv);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00800}00800\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00801}00801\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

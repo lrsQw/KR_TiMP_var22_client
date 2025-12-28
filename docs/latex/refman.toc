@@ -1,0 +1,127 @@
+\@ifundefined {etoctocstyle}{\let \etoc@startlocaltoc \@gobble \let \etoc@settocdepth \@gobble \let \etoc@depthtag \@gobble \let \etoc@setlocaltop \@gobble }{}
+\babel@toc {russian}{}\relax 
+\contentsline {chapter}{\numberline {1}Алфавитный указатель классов}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Классы}{1}{section.1.1}%
+\contentsline {chapter}{\numberline {2}Список файлов}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Файлы}{3}{section.2.1}%
+\contentsline {chapter}{\numberline {3}Классы}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Структура Auth\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Data}{5}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Подробное описание}{5}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Методы}{6}{subsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.2.1}getLogin()}{6}{subsubsection.3.1.2.1}%
+\contentsline {subsubsection}{\numberline {3.1.2.2}getPassword()}{6}{subsubsection.3.1.2.2}%
+\contentsline {subsubsection}{\numberline {3.1.2.3}setLogin()}{6}{subsubsection.3.1.2.3}%
+\contentsline {subsubsection}{\numberline {3.1.2.4}setPassword()}{7}{subsubsection.3.1.2.4}%
+\contentsline {subsection}{\numberline {3.1.3}Данные класса}{7}{subsection.3.1.3}%
+\contentsline {subsubsection}{\numberline {3.1.3.1}login}{7}{subsubsection.3.1.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.3.2}password}{7}{subsubsection.3.1.3.2}%
+\contentsline {section}{\numberline {3.2}Класс Client\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Application}{8}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Подробное описание}{9}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Конструктор(ы)}{9}{subsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.2.1}ClientApplication()}{9}{subsubsection.3.2.2.1}%
+\contentsline {subsection}{\numberline {3.2.3}Методы}{9}{subsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.3.1}cleanup()}{9}{subsubsection.3.2.3.1}%
+\contentsline {subsubsection}{\numberline {3.2.3.2}initialize()}{9}{subsubsection.3.2.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.3.3}processAuthentication()}{9}{subsubsection.3.2.3.3}%
+\contentsline {subsubsection}{\numberline {3.2.3.4}processDataExchange()}{10}{subsubsection.3.2.3.4}%
+\contentsline {subsubsection}{\numberline {3.2.3.5}run()}{11}{subsubsection.3.2.3.5}%
+\contentsline {subsubsection}{\numberline {3.2.3.6}saveResults()}{12}{subsubsection.3.2.3.6}%
+\contentsline {subsection}{\numberline {3.2.4}Данные класса}{12}{subsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.4.1}authData}{12}{subsubsection.3.2.4.1}%
+\contentsline {subsubsection}{\numberline {3.2.4.2}params}{12}{subsubsection.3.2.4.2}%
+\contentsline {subsubsection}{\numberline {3.2.4.3}results}{13}{subsubsection.3.2.4.3}%
+\contentsline {subsubsection}{\numberline {3.2.4.4}vectors}{13}{subsubsection.3.2.4.4}%
+\contentsline {section}{\numberline {3.3}Структура Client\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Params}{13}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Подробное описание}{14}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Методы}{14}{subsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.2.1}getAuthFile()}{14}{subsubsection.3.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.3.2.2}getInputFile()}{14}{subsubsection.3.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.3.2.3}getOutputFile()}{15}{subsubsection.3.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.3.2.4}getServerAddress()}{15}{subsubsection.3.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.3.2.5}getServerPort()}{15}{subsubsection.3.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.3.2.6}isShowHelp()}{16}{subsubsection.3.3.2.6}%
+\contentsline {subsection}{\numberline {3.3.3}Данные класса}{16}{subsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.3.1}authFile}{16}{subsubsection.3.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.3.2}inputFile}{16}{subsubsection.3.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3.3}outputFile}{16}{subsubsection.3.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.3.4}serverAddress}{17}{subsubsection.3.3.3.4}%
+\contentsline {subsubsection}{\numberline {3.3.3.5}serverPort}{17}{subsubsection.3.3.3.5}%
+\contentsline {subsubsection}{\numberline {3.3.3.6}showHelp}{17}{subsubsection.3.3.3.6}%
+\contentsline {section}{\numberline {3.4}Класс Command\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Line\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Parser}{17}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Подробное описание}{18}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Методы}{18}{subsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.2.1}parse()}{18}{subsubsection.3.4.2.1}%
+\contentsline {subsubsection}{\numberline {3.4.2.2}showHelp()}{19}{subsubsection.3.4.2.2}%
+\contentsline {section}{\numberline {3.5}Класс Config\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Reader}{20}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Подробное описание}{20}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Методы}{20}{subsection.3.5.2}%
+\contentsline {subsubsection}{\numberline {3.5.2.1}readAuthData()}{20}{subsubsection.3.5.2.1}%
+\contentsline {subsubsection}{\numberline {3.5.2.2}validateAuthFormat()}{21}{subsubsection.3.5.2.2}%
+\contentsline {section}{\numberline {3.6}Класс Crypto\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Utils}{22}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Подробное описание}{23}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Методы}{23}{subsection.3.6.2}%
+\contentsline {subsubsection}{\numberline {3.6.2.1}computeSHA224()}{23}{subsubsection.3.6.2.1}%
+\contentsline {subsubsection}{\numberline {3.6.2.2}ensureHexLength()}{23}{subsubsection.3.6.2.2}%
+\contentsline {subsubsection}{\numberline {3.6.2.3}generateSalt()}{24}{subsubsection.3.6.2.3}%
+\contentsline {subsubsection}{\numberline {3.6.2.4}toUpperCase()}{24}{subsubsection.3.6.2.4}%
+\contentsline {section}{\numberline {3.7}Класс Error\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Handler}{25}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Подробное описание}{26}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Методы}{26}{subsection.3.7.2}%
+\contentsline {subsubsection}{\numberline {3.7.2.1}handleAuthenticationError()}{26}{subsubsection.3.7.2.1}%
+\contentsline {subsubsection}{\numberline {3.7.2.2}handleFileError()}{26}{subsubsection.3.7.2.2}%
+\contentsline {subsubsection}{\numberline {3.7.2.3}handleGenericError()}{26}{subsubsection.3.7.2.3}%
+\contentsline {subsubsection}{\numberline {3.7.2.4}handleNetworkError()}{27}{subsubsection.3.7.2.4}%
+\contentsline {subsubsection}{\numberline {3.7.2.5}logError()}{27}{subsubsection.3.7.2.5}%
+\contentsline {section}{\numberline {3.8}Класс File\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Reader}{27}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Подробное описание}{28}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Методы}{28}{subsection.3.8.2}%
+\contentsline {subsubsection}{\numberline {3.8.2.1}parseVector()}{28}{subsubsection.3.8.2.1}%
+\contentsline {subsubsection}{\numberline {3.8.2.2}readVectors()}{29}{subsubsection.3.8.2.2}%
+\contentsline {subsubsection}{\numberline {3.8.2.3}validateFileFormat()}{30}{subsubsection.3.8.2.3}%
+\contentsline {section}{\numberline {3.9}Класс Network\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Client}{30}{section.3.9}%
+\contentsline {subsection}{\numberline {3.9.1}Подробное описание}{31}{subsection.3.9.1}%
+\contentsline {subsection}{\numberline {3.9.2}Конструктор(ы)}{31}{subsection.3.9.2}%
+\contentsline {subsubsection}{\numberline {3.9.2.1}NetworkClient()}{31}{subsubsection.3.9.2.1}%
+\contentsline {subsubsection}{\numberline {3.9.2.2}$\sim $NetworkClient()}{32}{subsubsection.3.9.2.2}%
+\contentsline {subsection}{\numberline {3.9.3}Методы}{32}{subsection.3.9.3}%
+\contentsline {subsubsection}{\numberline {3.9.3.1}authenticate()}{32}{subsubsection.3.9.3.1}%
+\contentsline {subsubsection}{\numberline {3.9.3.2}closeConnection()}{33}{subsubsection.3.9.3.2}%
+\contentsline {subsubsection}{\numberline {3.9.3.3}connectToServer()}{33}{subsubsection.3.9.3.3}%
+\contentsline {subsubsection}{\numberline {3.9.3.4}exchangeData()}{34}{subsubsection.3.9.3.4}%
+\contentsline {subsubsection}{\numberline {3.9.3.5}handleNetworkError()}{35}{subsubsection.3.9.3.5}%
+\contentsline {subsubsection}{\numberline {3.9.3.6}receiveLittleEndianInt64()}{36}{subsubsection.3.9.3.6}%
+\contentsline {subsubsection}{\numberline {3.9.3.7}sendLittleEndian()\hspace {0.1cm}{\footnotesize \ttfamily [1/2]}}{36}{subsubsection.3.9.3.7}%
+\contentsline {subsubsection}{\numberline {3.9.3.8}sendLittleEndian()\hspace {0.1cm}{\footnotesize \ttfamily [2/2]}}{37}{subsubsection.3.9.3.8}%
+\contentsline {subsection}{\numberline {3.9.4}Данные класса}{37}{subsection.3.9.4}%
+\contentsline {subsubsection}{\numberline {3.9.4.1}sock}{37}{subsubsection.3.9.4.1}%
+\contentsline {subsubsection}{\numberline {3.9.4.2}timeout}{38}{subsubsection.3.9.4.2}%
+\contentsline {section}{\numberline {3.10}Класс Result\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Writer}{38}{section.3.10}%
+\contentsline {subsection}{\numberline {3.10.1}Подробное описание}{38}{subsection.3.10.1}%
+\contentsline {subsection}{\numberline {3.10.2}Методы}{38}{subsection.3.10.2}%
+\contentsline {subsubsection}{\numberline {3.10.2.1}writeLittleEndian()\hspace {0.1cm}{\footnotesize \ttfamily [1/2]}}{38}{subsubsection.3.10.2.1}%
+\contentsline {subsubsection}{\numberline {3.10.2.2}writeLittleEndian()\hspace {0.1cm}{\footnotesize \ttfamily [2/2]}}{39}{subsubsection.3.10.2.2}%
+\contentsline {subsubsection}{\numberline {3.10.2.3}writeResults()}{39}{subsubsection.3.10.2.3}%
+\contentsline {section}{\numberline {3.11}Структура Vector\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}Data}{40}{section.3.11}%
+\contentsline {subsection}{\numberline {3.11.1}Подробное описание}{41}{subsection.3.11.1}%
+\contentsline {subsection}{\numberline {3.11.2}Методы}{41}{subsection.3.11.2}%
+\contentsline {subsubsection}{\numberline {3.11.2.1}addVector()}{41}{subsubsection.3.11.2.1}%
+\contentsline {subsubsection}{\numberline {3.11.2.2}getVector()}{41}{subsubsection.3.11.2.2}%
+\contentsline {subsubsection}{\numberline {3.11.2.3}getVectorCount()}{42}{subsubsection.3.11.2.3}%
+\contentsline {subsubsection}{\numberline {3.11.2.4}getVectors()}{42}{subsubsection.3.11.2.4}%
+\contentsline {subsection}{\numberline {3.11.3}Данные класса}{42}{subsection.3.11.3}%
+\contentsline {subsubsection}{\numberline {3.11.3.1}vectors}{42}{subsubsection.3.11.3.1}%
+\contentsline {chapter}{\numberline {4}Файлы}{43}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Файл client.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp}{43}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Подробное описание}{43}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Функции}{44}{subsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.2.1}main()}{44}{subsubsection.4.1.2.1}%
+\contentsline {section}{\numberline {4.2}client.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}cpp}{44}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Файл client.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{50}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Подробное описание}{52}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Переменные}{52}{subsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.2.1}DEFAULT\_AUTH\_FILE}{52}{subsubsection.4.3.2.1}%
+\contentsline {subsubsection}{\numberline {4.3.2.2}DEFAULT\_PORT}{52}{subsubsection.4.3.2.2}%
+\contentsline {subsubsection}{\numberline {4.3.2.3}SALT\_BITS}{53}{subsubsection.4.3.2.3}%
+\contentsline {subsubsection}{\numberline {4.3.2.4}SALT\_HEX\_LEN}{53}{subsubsection.4.3.2.4}%
+\contentsline {section}{\numberline {4.4}client.\discretionary {\mbox {\scriptsize $\hookleftarrow $}}{}{}h}{53}{section.4.4}%
+\contentsline {chapter}{{\cyrillictext \CYRP \cyrr \cyre \cyrd \cyrm \cyre \cyrt \cyrn \cyrery \cyrishrt \ \cyru \cyrk \cyra \cyrz \cyra \cyrt \cyre \cyrl \cyrsftsn }}{57}{section*.30}%

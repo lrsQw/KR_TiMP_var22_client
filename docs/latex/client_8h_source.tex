@@ -1,0 +1,199 @@
+\doxysection{client.\+h}
+\hypertarget{client_8h_source}{}\label{client_8h_source}\mbox{\hyperlink{client_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00001}00001\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00009}00009\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_H}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00010}00010\ \textcolor{preprocessor}{\#define\ CLIENT\_H}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00016}00016\ \textcolor{preprocessor}{\#include\ <cstring>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00017}00017\ \textcolor{preprocessor}{\#include\ <cstdlib>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00018}00018\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00019}00019\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00020}00020\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00021}00021\ \textcolor{preprocessor}{\#include\ <getopt.h>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00022}00022\ \textcolor{preprocessor}{\#include\ <unistd.h>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00023}00023\ \textcolor{preprocessor}{\#include\ <sys/socket.h>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00024}00024\ \textcolor{preprocessor}{\#include\ <netinet/in.h>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00025}00025\ \textcolor{preprocessor}{\#include\ <arpa/inet.h>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00026}00026\ \textcolor{preprocessor}{\#include\ <netdb.h>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00027}00027\ \textcolor{preprocessor}{\#include\ <endian.h>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00028}00028\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00029}00029\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00030}00030\ \textcolor{preprocessor}{\#include\ <limits>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00031}00031\ \textcolor{preprocessor}{\#include\ <cryptopp/hex.h>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00032}00032\ \textcolor{preprocessor}{\#include\ <cryptopp/sha.h>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00033}00033\ \textcolor{preprocessor}{\#include\ <cryptopp/osrng.h>}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00035}00035\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00036}00036\ \textcolor{keyword}{namespace\ }CPP\ =\ CryptoPP;}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00041}\mbox{\hyperlink{client_8h_a610f3f15565288af94817eb21fea9d13}{00041}}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{client_8h_a610f3f15565288af94817eb21fea9d13}{DEFAULT\_PORT}}\ =\ 33333;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00042}\mbox{\hyperlink{client_8h_a740dcd061400c5e9b68a76d6e22cab91}{00042}}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{client_8h_a740dcd061400c5e9b68a76d6e22cab91}{DEFAULT\_AUTH\_FILE}}\ =\ \textcolor{stringliteral}{"{}.config/vclient.conf"{}};\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00043}\mbox{\hyperlink{client_8h_a6dd9f57b7232f55ac75ba2307d4ba7a0}{00043}}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{client_8h_a6dd9f57b7232f55ac75ba2307d4ba7a0}{SALT\_BITS}}\ =\ 64;\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00044}\mbox{\hyperlink{client_8h_ad7ba6d98281306e41e8126b2cd16d2bd}{00044}}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{client_8h_ad7ba6d98281306e41e8126b2cd16d2bd}{SALT\_HEX\_LEN}}\ =\ 16;\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00052}\mbox{\hyperlink{struct_client_params}{00052}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_client_params}{ClientParams}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00053}\mbox{\hyperlink{struct_client_params_a65466ccb83414f52a8634f1f76a8d157}{00053}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_client_params_a65466ccb83414f52a8634f1f76a8d157}{serverAddress}};\ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00054}\mbox{\hyperlink{struct_client_params_a3cc31a62efc4616804064d29993638fa}{00054}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_client_params_a3cc31a62efc4616804064d29993638fa}{serverPort}}\ =\ \mbox{\hyperlink{client_8h_a610f3f15565288af94817eb21fea9d13}{DEFAULT\_PORT}};\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00055}\mbox{\hyperlink{struct_client_params_af2dd3cf9986a1308d8c759685960672e}{00055}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_client_params_af2dd3cf9986a1308d8c759685960672e}{inputFile}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00056}\mbox{\hyperlink{struct_client_params_aac6c51ec4058c660b54916d6cb2a697e}{00056}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_client_params_aac6c51ec4058c660b54916d6cb2a697e}{outputFile}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00057}\mbox{\hyperlink{struct_client_params_a66718871ae06fdcc603e7292a213c824}{00057}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_client_params_a66718871ae06fdcc603e7292a213c824}{authFile}}\ =\ \mbox{\hyperlink{client_8h_a740dcd061400c5e9b68a76d6e22cab91}{DEFAULT\_AUTH\_FILE}};\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00058}\mbox{\hyperlink{struct_client_params_aff610a6391da93b5c1c57a0ecfd7f428}{00058}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_client_params_aff610a6391da93b5c1c57a0ecfd7f428}{showHelp}}\ =\ \textcolor{keyword}{false};\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00059}00059\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00064}\mbox{\hyperlink{struct_client_params_a4e26e631daf2e7a57cc044ff3bf8bb00}{00064}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_client_params_a4e26e631daf2e7a57cc044ff3bf8bb00}{getServerAddress}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_client_params_a65466ccb83414f52a8634f1f76a8d157}{serverAddress}};\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00065}00065\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00070}\mbox{\hyperlink{struct_client_params_aa3a4993c1b0b77f35e9a8b6aae5cd44a}{00070}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_client_params_aa3a4993c1b0b77f35e9a8b6aae5cd44a}{getServerPort}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_client_params_a3cc31a62efc4616804064d29993638fa}{serverPort}};\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00071}00071\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00076}\mbox{\hyperlink{struct_client_params_a7d834403f0a5e6249e88382d976709f5}{00076}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_client_params_a7d834403f0a5e6249e88382d976709f5}{getInputFile}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_client_params_af2dd3cf9986a1308d8c759685960672e}{inputFile}};\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00077}00077\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00082}\mbox{\hyperlink{struct_client_params_aa6bce0dce19324598d4b08be945edc4c}{00082}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_client_params_aa6bce0dce19324598d4b08be945edc4c}{getOutputFile}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_client_params_aac6c51ec4058c660b54916d6cb2a697e}{outputFile}};\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00083}00083\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00088}\mbox{\hyperlink{struct_client_params_a4251ffa0dc5495aa72d4420f0f2bd925}{00088}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_client_params_a4251ffa0dc5495aa72d4420f0f2bd925}{getAuthFile}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_client_params_a66718871ae06fdcc603e7292a213c824}{authFile}};\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00089}00089\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00094}\mbox{\hyperlink{struct_client_params_aa3b9e7f5f86449ff920fa349d938f768}{00094}}\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_client_params_aa3b9e7f5f86449ff920fa349d938f768}{isShowHelp}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_client_params_aff610a6391da93b5c1c57a0ecfd7f428}{showHelp}};\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00095}00095\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00102}\mbox{\hyperlink{struct_auth_data}{00102}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_auth_data}{AuthData}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00103}\mbox{\hyperlink{struct_auth_data_a322e9096493ff396281c554be8e0e15e}{00103}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_auth_data_a322e9096493ff396281c554be8e0e15e}{login}};\ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00104}\mbox{\hyperlink{struct_auth_data_adc15aaf9dfbcdfb9a792744b1df9941f}{00104}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_auth_data_adc15aaf9dfbcdfb9a792744b1df9941f}{password}};\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00105}00105\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00110}\mbox{\hyperlink{struct_auth_data_afb30b15839f8fb9287280274989f6458}{00110}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_auth_data_afb30b15839f8fb9287280274989f6458}{getLogin}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_auth_data_a322e9096493ff396281c554be8e0e15e}{login}};\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00111}00111\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00116}\mbox{\hyperlink{struct_auth_data_a18777ba3e77ddf8788bcf7b39bbcf047}{00116}}\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{struct_auth_data_a18777ba3e77ddf8788bcf7b39bbcf047}{getPassword}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_auth_data_adc15aaf9dfbcdfb9a792744b1df9941f}{password}};\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00117}00117\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00122}\mbox{\hyperlink{struct_auth_data_a915720008f798f2c5859b2c743f37d24}{00122}}\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_auth_data_a915720008f798f2c5859b2c743f37d24}{setLogin}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ l)\ \{\ \mbox{\hyperlink{struct_auth_data_a322e9096493ff396281c554be8e0e15e}{login}}\ =\ l;\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00123}00123\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00128}\mbox{\hyperlink{struct_auth_data_a48b7ca835dc9b596c60140fd43c4efe8}{00128}}\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_auth_data_a48b7ca835dc9b596c60140fd43c4efe8}{setPassword}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ p)\ \{\ \mbox{\hyperlink{struct_auth_data_adc15aaf9dfbcdfb9a792744b1df9941f}{password}}\ =\ p;\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00129}00129\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00130}00130\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00137}\mbox{\hyperlink{struct_vector_data}{00137}}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_vector_data}{VectorData}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00138}\mbox{\hyperlink{struct_vector_data_acab1100336fe771555a478045ebfd769}{00138}}\ \ \ \ \ vector<vector<int64\_t>>\ \mbox{\hyperlink{struct_vector_data_acab1100336fe771555a478045ebfd769}{vectors}};\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00139}00139\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00144}\mbox{\hyperlink{struct_vector_data_abba2e49e271f6542d6f20e620d9688ae}{00144}}\ \ \ \ \ vector<vector<int64\_t>>\ \mbox{\hyperlink{struct_vector_data_abba2e49e271f6542d6f20e620d9688ae}{getVectors}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_vector_data_acab1100336fe771555a478045ebfd769}{vectors}};\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00145}00145\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00150}\mbox{\hyperlink{struct_vector_data_a0a0df296f2826beb961bf43201e50085}{00150}}\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{struct_vector_data_a0a0df296f2826beb961bf43201e50085}{getVectorCount}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_vector_data_acab1100336fe771555a478045ebfd769}{vectors}}.size();\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00151}00151\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00156}\mbox{\hyperlink{struct_vector_data_a626baaff19f10124d25d186cb341005f}{00156}}\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_vector_data_a626baaff19f10124d25d186cb341005f}{addVector}}(\textcolor{keyword}{const}\ vector<int64\_t>\&\ vec)\ \{\ \mbox{\hyperlink{struct_vector_data_acab1100336fe771555a478045ebfd769}{vectors}}.push\_back(vec);\ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00157}00157\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00163}\mbox{\hyperlink{struct_vector_data_a090941ac09297d634171de854f0a67f3}{00163}}\ \ \ \ \ vector<int64\_t>\ \mbox{\hyperlink{struct_vector_data_a090941ac09297d634171de854f0a67f3}{getVector}}(\textcolor{keywordtype}{size\_t}\ index)\textcolor{keyword}{\ const\ }\{\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00164}00164\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (index\ <\ \mbox{\hyperlink{struct_vector_data_acab1100336fe771555a478045ebfd769}{vectors}}.size())\ ?\ \mbox{\hyperlink{struct_vector_data_acab1100336fe771555a478045ebfd769}{vectors}}[index]\ :\ vector<int64\_t>();\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00165}00165\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00166}00166\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00167}00167\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00174}\mbox{\hyperlink{class_command_line_parser}{00174}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_command_line_parser}{CommandLineParser}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00175}00175\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00183}00183\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{struct_client_params}{ClientParams}}\ \mbox{\hyperlink{class_command_line_parser_a869c8a33f53ef16879ba6ee3216f5081}{parse}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[]);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00184}00184\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00190}00190\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_command_line_parser_a76e2abf41fa34c49629b1f90f25d4b6f}{showHelp}}();}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00191}00191\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00192}00192\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00198}\mbox{\hyperlink{class_config_reader}{00198}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_config_reader}{ConfigReader}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00199}00199\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00206}00206\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{struct_auth_data}{AuthData}}\ \mbox{\hyperlink{class_config_reader_a17bed15688b3c644fdde3afd66ee23e8}{readAuthData}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00207}00207\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00208}00208\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00214}00214\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_config_reader_a03d5920182e5305c1a2853e819414079}{validateAuthFormat}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00215}00215\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00216}00216\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00223}\mbox{\hyperlink{class_crypto_utils}{00223}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_crypto_utils}{CryptoUtils}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00224}00224\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00229}00229\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_crypto_utils_af34b8d309dc2b31d6b8a67c01f700d46}{generateSalt}}();}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00230}00230\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00237}00237\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_crypto_utils_a3ceea00fb66028a0fcc190cad2e1be8d}{computeSHA224}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ saltHex,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ password);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00238}00238\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00239}00239\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00246}00246\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_crypto_utils_a752ae732fdc4ac552fe21d0819737240}{ensureHexLength}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ hex,\ \textcolor{keywordtype}{size\_t}\ length);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00247}00247\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00253}00253\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_crypto_utils_a3dd0eacd9713e7fc64522a337a9ec18b}{toUpperCase}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ str);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00254}00254\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00255}00255\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00263}\mbox{\hyperlink{class_file_reader}{00263}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_file_reader}{FileReader}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00264}00264\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00271}00271\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{struct_vector_data}{VectorData}}\ \mbox{\hyperlink{class_file_reader_a300f18968e27057f3be98a00a3038272}{readVectors}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00272}00272\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00273}00273\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00279}00279\ \ \ \ \ \textcolor{keyword}{static}\ vector<int64\_t>\ \mbox{\hyperlink{class_file_reader_ae4ef8482160e93abe294c65bfdae5c50}{parseVector}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ line);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00280}00280\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00286}00286\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_file_reader_a5cc6018e70915c0a4bc15e81678c5504}{validateFileFormat}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00287}00287\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00288}00288\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00294}\mbox{\hyperlink{class_result_writer}{00294}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_result_writer}{ResultWriter}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00295}00295\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00302}00302\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_result_writer_a4084f5dfdefd4c80c514e36c9c187364}{writeResults}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ filename,\ \textcolor{keyword}{const}\ vector<int64\_t>\&\ results);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00303}00303\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00304}00304\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00310}00310\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_result_writer_a81221f4466414983c9ffdae7ed7f092d}{writeLittleEndian}}(uint32\_t\ value,\ ofstream\&\ file);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00311}00311\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00317}00317\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_result_writer_a81221f4466414983c9ffdae7ed7f092d}{writeLittleEndian}}(int64\_t\ value,\ ofstream\&\ file);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00318}00318\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00319}00319\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00326}\mbox{\hyperlink{class_network_client}{00326}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_network_client}{NetworkClient}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00327}00327\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00328}\mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{00328}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00329}\mbox{\hyperlink{class_network_client_a3bea1a7afadb7e111d1e3661df835f26}{00329}}\ \ \ \ \ \textcolor{keyword}{struct\ }timeval\ \mbox{\hyperlink{class_network_client_a3bea1a7afadb7e111d1e3661df835f26}{timeout}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00330}00330\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00337}00337\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad}{sendLittleEndian}}(uint32\_t\ value,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}});}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00338}00338\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00345}00345\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad}{sendLittleEndian}}(int64\_t\ value,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}});}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00346}00346\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00353}00353\ \ \ \ \ int64\_t\ \mbox{\hyperlink{class_network_client_a059a03df70e410a07ab570a06c7c7d1d}{receiveLittleEndianInt64}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}});}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00354}00354\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00360}00360\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handleNetworkError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ error);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00361}00361\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00362}00362\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00367}00367\ \ \ \ \ \mbox{\hyperlink{class_network_client_ac3e6334ffae912c14087fb58072c03d1}{NetworkClient}}();}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00368}00368\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00373}00373\ \ \ \ \ \mbox{\hyperlink{class_network_client_ab82fb597494c89b4a7ba9fd0d4b659c4}{\string~NetworkClient}}();}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00374}00374\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00382}00382\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_network_client_a8c7aaa25893d526c2874abecf5228154}{connectToServer}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ address,\ \textcolor{keywordtype}{int}\ port);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00383}00383\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00392}00392\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_network_client_ad20d3f6b798f243b45c319e6f0edd6e5}{authenticate}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ login,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ password);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00393}00393\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00401}00401\ \ \ \ \ vector<int64\_t>\ \mbox{\hyperlink{class_network_client_a05f153d1ee4d3698193aa3ea756ad136}{exchangeData}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}},\ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_vector_data}{VectorData}}\&\ vectors);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00402}00402\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00407}00407\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_network_client_a1c4850d6719e32118d9123851fdb59d2}{closeConnection}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}});}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00408}00408\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00409}00409\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00416}\mbox{\hyperlink{class_error_handler}{00416}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_error_handler}{ErrorHandler}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00417}00417\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00422}00422\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_error_handler_a24e77dcffcbb0e114e5245c9f074ee18}{handleFileError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ error);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00423}00423\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00428}00428\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_error_handler_a303c47f8c0dc1fa309a37397ccd329c1}{handleNetworkError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ error);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00429}00429\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00434}00434\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_error_handler_af74c9480b589bd20bc8803e55a7fdddd}{handleAuthenticationError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ error);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00435}00435\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00440}00440\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_error_handler_a7b5f30d88baf384d7d3a109710c5d4d7}{handleGenericError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ error);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00441}00441\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00446}00446\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_error_handler_a8c1422e15c5f057d7a49f7b4ec454754}{logError}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ message);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00447}00447\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00448}00448\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00455}\mbox{\hyperlink{class_client_application}{00455}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_client_application}{ClientApplication}}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00456}00456\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00457}\mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{00457}}\ \ \ \ \ \mbox{\hyperlink{struct_client_params}{ClientParams}}\ \mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00458}\mbox{\hyperlink{class_client_application_a74b84e40be2c011fc119daebad0fa4f4}{00458}}\ \ \ \ \ \mbox{\hyperlink{struct_auth_data}{AuthData}}\ \mbox{\hyperlink{class_client_application_a74b84e40be2c011fc119daebad0fa4f4}{authData}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00459}\mbox{\hyperlink{class_client_application_a226d78be67ad711e1598b6a32d70e3f3}{00459}}\ \ \ \ \ \mbox{\hyperlink{struct_vector_data}{VectorData}}\ \mbox{\hyperlink{class_client_application_a226d78be67ad711e1598b6a32d70e3f3}{vectors}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00460}\mbox{\hyperlink{class_client_application_a2762b48d700c098eeaceaafdbdd8686d}{00460}}\ \ \ \ \ vector<int64\_t>\ \mbox{\hyperlink{class_client_application_a2762b48d700c098eeaceaafdbdd8686d}{results}};\ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00461}00461\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00466}00466\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_client_application_a34e2cbd364af40eb1921cf52fa6d2852}{initialize}}();}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00467}00467\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00473}00473\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_client_application_a53cb38bb382e5498e9411093aa164b3e}{processAuthentication}}();}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00474}00474\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00480}00480\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_client_application_a633399ac868bea6823ecf18466a741e6}{processDataExchange}}();}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00481}00481\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00487}00487\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_client_application_aa45b54ecf3ae919abc91c66e7950822a}{saveResults}}();}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00488}00488\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00493}00493\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_client_application_a7acc1fca1e78ada09d67d0090f9bf627}{cleanup}}();}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00494}00494\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00495}00495\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00499}\mbox{\hyperlink{class_client_application_a1bfcd796d8f767851d2fab316913cfce}{00499}}\ \ \ \ \ \mbox{\hyperlink{class_client_application_a1bfcd796d8f767851d2fab316913cfce}{ClientApplication}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00500}00500\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00507}00507\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_client_application_abb369b98f6b77c6b8546339bd335265f}{run}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[]);}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00508}00508\ \};}
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00509}00509\ }
+\DoxyCodeLine{\Hypertarget{client_8h_source_l00510}00510\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,732 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Клиентское приложение для обработки векторных данных: Класс NetworkClient</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Клиентское приложение для обработки векторных данных<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Клиент для отправки векторов на сервер и получения результатов вычислений</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('class_network_client.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Открытые члены</a> &#124;
+<a href="#pri-methods">Закрытые члены</a> &#124;
+<a href="#pri-attribs">Закрытые данные</a> &#124;
+<a href="class_network_client-members.html">Полный список членов класса</a>  </div>
+  <div class="headertitle"><div class="title">Класс NetworkClient</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Класс для сетевого взаимодействия  
+ <a href="class_network_client.html#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="client_8h_source.html">client.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:ac3e6334ffae912c14087fb58072c03d1" id="r_ac3e6334ffae912c14087fb58072c03d1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#ac3e6334ffae912c14087fb58072c03d1">NetworkClient</a> ()</td></tr>
+<tr class="memdesc:ac3e6334ffae912c14087fb58072c03d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструктор по умолчанию Инициализирует дескриптор сокета и устанавливает таймаут.  <br /></td></tr>
+<tr class="separator:ac3e6334ffae912c14087fb58072c03d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab82fb597494c89b4a7ba9fd0d4b659c4" id="r_ab82fb597494c89b4a7ba9fd0d4b659c4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#ab82fb597494c89b4a7ba9fd0d4b659c4">~NetworkClient</a> ()</td></tr>
+<tr class="memdesc:ab82fb597494c89b4a7ba9fd0d4b659c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Деструктор Закрывает сокет если он был открыт.  <br /></td></tr>
+<tr class="separator:ab82fb597494c89b4a7ba9fd0d4b659c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c7aaa25893d526c2874abecf5228154" id="r_a8c7aaa25893d526c2874abecf5228154"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#a8c7aaa25893d526c2874abecf5228154">connectToServer</a> (const string &amp;address, int port)</td></tr>
+<tr class="memdesc:a8c7aaa25893d526c2874abecf5228154"><td class="mdescLeft">&#160;</td><td class="mdescRight">Подключиться к серверу  <br /></td></tr>
+<tr class="separator:a8c7aaa25893d526c2874abecf5228154"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad20d3f6b798f243b45c319e6f0edd6e5" id="r_ad20d3f6b798f243b45c319e6f0edd6e5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#ad20d3f6b798f243b45c319e6f0edd6e5">authenticate</a> (int <a class="el" href="class_network_client.html#a684bcf2463751d2f27bd05bdcaf6e347">sock</a>, const string &amp;login, const string &amp;password)</td></tr>
+<tr class="memdesc:ad20d3f6b798f243b45c319e6f0edd6e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполнить аутентификацию на сервере  <br /></td></tr>
+<tr class="separator:ad20d3f6b798f243b45c319e6f0edd6e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05f153d1ee4d3698193aa3ea756ad136" id="r_a05f153d1ee4d3698193aa3ea756ad136"><td class="memItemLeft" align="right" valign="top">vector&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#a05f153d1ee4d3698193aa3ea756ad136">exchangeData</a> (int <a class="el" href="class_network_client.html#a684bcf2463751d2f27bd05bdcaf6e347">sock</a>, const <a class="el" href="struct_vector_data.html">VectorData</a> &amp;vectors)</td></tr>
+<tr class="memdesc:a05f153d1ee4d3698193aa3ea756ad136"><td class="mdescLeft">&#160;</td><td class="mdescRight">Обмен данными с сервером  <br /></td></tr>
+<tr class="separator:a05f153d1ee4d3698193aa3ea756ad136"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c4850d6719e32118d9123851fdb59d2" id="r_a1c4850d6719e32118d9123851fdb59d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#a1c4850d6719e32118d9123851fdb59d2">closeConnection</a> (int <a class="el" href="class_network_client.html#a684bcf2463751d2f27bd05bdcaf6e347">sock</a>)</td></tr>
+<tr class="memdesc:a1c4850d6719e32118d9123851fdb59d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Закрыть соединение  <br /></td></tr>
+<tr class="separator:a1c4850d6719e32118d9123851fdb59d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Закрытые члены</h2></td></tr>
+<tr class="memitem:a2cef8aaf13e2c43ad1ad5a3e2c886aad" id="r_a2cef8aaf13e2c43ad1ad5a3e2c886aad"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#a2cef8aaf13e2c43ad1ad5a3e2c886aad">sendLittleEndian</a> (uint32_t value, int <a class="el" href="class_network_client.html#a684bcf2463751d2f27bd05bdcaf6e347">sock</a>)</td></tr>
+<tr class="memdesc:a2cef8aaf13e2c43ad1ad5a3e2c886aad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Отправить 32-битное значение в формате little-endian.  <br /></td></tr>
+<tr class="separator:a2cef8aaf13e2c43ad1ad5a3e2c886aad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b3d3230db60e8eda4811cd8df3d55bc" id="r_a6b3d3230db60e8eda4811cd8df3d55bc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#a6b3d3230db60e8eda4811cd8df3d55bc">sendLittleEndian</a> (int64_t value, int <a class="el" href="class_network_client.html#a684bcf2463751d2f27bd05bdcaf6e347">sock</a>)</td></tr>
+<tr class="memdesc:a6b3d3230db60e8eda4811cd8df3d55bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Отправить 64-битное значение в формате little-endian.  <br /></td></tr>
+<tr class="separator:a6b3d3230db60e8eda4811cd8df3d55bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a059a03df70e410a07ab570a06c7c7d1d" id="r_a059a03df70e410a07ab570a06c7c7d1d"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#a059a03df70e410a07ab570a06c7c7d1d">receiveLittleEndianInt64</a> (int <a class="el" href="class_network_client.html#a684bcf2463751d2f27bd05bdcaf6e347">sock</a>)</td></tr>
+<tr class="memdesc:a059a03df70e410a07ab570a06c7c7d1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Получить 64-битное значение в формате little-endian.  <br /></td></tr>
+<tr class="separator:a059a03df70e410a07ab570a06c7c7d1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0d552891103bcb5f4ea6d59103ae50d" id="r_ab0d552891103bcb5f4ea6d59103ae50d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#ab0d552891103bcb5f4ea6d59103ae50d">handleNetworkError</a> (const string &amp;error)</td></tr>
+<tr class="memdesc:ab0d552891103bcb5f4ea6d59103ae50d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Обработать сетевую ошибку  <br /></td></tr>
+<tr class="separator:ab0d552891103bcb5f4ea6d59103ae50d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:a684bcf2463751d2f27bd05bdcaf6e347" id="r_a684bcf2463751d2f27bd05bdcaf6e347"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#a684bcf2463751d2f27bd05bdcaf6e347">sock</a></td></tr>
+<tr class="memdesc:a684bcf2463751d2f27bd05bdcaf6e347"><td class="mdescLeft">&#160;</td><td class="mdescRight">Дескриптор сокета  <br /></td></tr>
+<tr class="separator:a684bcf2463751d2f27bd05bdcaf6e347"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3bea1a7afadb7e111d1e3661df835f26" id="r_a3bea1a7afadb7e111d1e3661df835f26"><td class="memItemLeft" align="right" valign="top">struct timeval&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_network_client.html#a3bea1a7afadb7e111d1e3661df835f26">timeout</a></td></tr>
+<tr class="memdesc:a3bea1a7afadb7e111d1e3661df835f26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Таймаут для сетевых операций  <br /></td></tr>
+<tr class="separator:a3bea1a7afadb7e111d1e3661df835f26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Класс для сетевого взаимодействия </p>
+<p>Управляет сетевым соединением с сервером, включая установку соединения, аутентификацию, отправку данных и получение результатов. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8h_source.html">client.h</a> строка <a class="el" href="client_8h_source.html#l00326">326</a></p>
+</div><h2 class="groupheader">Конструктор(ы)</h2>
+<a id="ac3e6334ffae912c14087fb58072c03d1" name="ac3e6334ffae912c14087fb58072c03d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3e6334ffae912c14087fb58072c03d1">&#9670;&#160;</a></span>NetworkClient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">NetworkClient::NetworkClient </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Конструктор по умолчанию Инициализирует дескриптор сокета и устанавливает таймаут. </p>
+<p>Реализация класса <a class="el" href="class_network_client.html" title="Класс для сетевого взаимодействия">NetworkClient</a>.</p>
+<p>Конструктор по умолчанию</p>
+<p>Инициализирует дескриптор сокета значением -1 и устанавливает таймаут в 60 секунд. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8cpp_source.html">client.cpp</a> строка <a class="el" href="client_8cpp_source.html#l00383">383</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="client_8h_source.html#l00329">timeout</a>.</p>
+
+</div>
+</div>
+<a id="ab82fb597494c89b4a7ba9fd0d4b659c4" name="ab82fb597494c89b4a7ba9fd0d4b659c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab82fb597494c89b4a7ba9fd0d4b659c4">&#9670;&#160;</a></span>~NetworkClient()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">NetworkClient::~NetworkClient </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Деструктор Закрывает сокет если он был открыт. </p>
+<p>Деструктор</p>
+<p>Закрывает сокет если он был открыт (значение не -1). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8cpp_source.html">client.cpp</a> строка <a class="el" href="client_8cpp_source.html#l00393">393</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="client_8h_source.html#l00328">sock</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Методы</h2>
+<a id="ad20d3f6b798f243b45c319e6f0edd6e5" name="ad20d3f6b798f243b45c319e6f0edd6e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad20d3f6b798f243b45c319e6f0edd6e5">&#9670;&#160;</a></span>authenticate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NetworkClient::authenticate </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sock</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>login</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>password</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Выполнить аутентификацию на сервере </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sock</td><td>Дескриптор сокета </td></tr>
+    <tr><td class="paramname">login</td><td>Логин пользователя </td></tr>
+    <tr><td class="paramname">password</td><td>Пароль пользователя </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true если аутентификация успешна, false в противном случае </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">runtime_error</td><td>При ошибках сетевого взаимодействия</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sock</td><td>Дескриптор сокета </td></tr>
+    <tr><td class="paramname">login</td><td>Логин пользователя </td></tr>
+    <tr><td class="paramname">password</td><td>Пароль пользователя </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true если аутентификация успешна, false в противном случае </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">runtime_error</td><td>При ошибках сетевого взаимодействия</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Процесс аутентификации:</p><ol type="1">
+<li>Генерируется случайная соль</li>
+<li>Вычисляется SHA-224 хэш от конкатенации соли и пароля</li>
+<li>Формируется сообщение в формате "логин+соль+хэш"</li>
+<li>Сообщение отправляется на сервер</li>
+<li>Ожидается ответ "OK" от сервера </li>
+</ol>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8cpp_source.html">client.cpp</a> строка <a class="el" href="client_8cpp_source.html#l00512">512</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="client_8cpp_source.html#l00226">CryptoUtils::computeSHA224()</a>, <a class="el" href="client_8cpp_source.html#l00202">CryptoUtils::generateSalt()</a>, <a class="el" href="client_8cpp_source.html#l00406">handleNetworkError()</a> и <a class="el" href="client_8h_source.html#l00328">sock</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="client_8cpp_source.html#l00692">ClientApplication::processDataExchange()</a>.</p>
+
+</div>
+</div>
+<a id="a1c4850d6719e32118d9123851fdb59d2" name="a1c4850d6719e32118d9123851fdb59d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c4850d6719e32118d9123851fdb59d2">&#9670;&#160;</a></span>closeConnection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NetworkClient::closeConnection </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sock</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Закрыть соединение </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sock</td><td>Дескриптор сокета для закрытия </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8cpp_source.html">client.cpp</a> строка <a class="el" href="client_8cpp_source.html#l00600">600</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="client_8h_source.html#l00328">sock</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="client_8cpp_source.html#l00692">ClientApplication::processDataExchange()</a>.</p>
+
+</div>
+</div>
+<a id="a8c7aaa25893d526c2874abecf5228154" name="a8c7aaa25893d526c2874abecf5228154"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c7aaa25893d526c2874abecf5228154">&#9670;&#160;</a></span>connectToServer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int NetworkClient::connectToServer </td>
+          <td>(</td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>address</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>port</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Подключиться к серверу </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>Адрес сервера </td></tr>
+    <tr><td class="paramname">port</td><td>Порт сервера </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Дескриптор установленного сокета </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">runtime_error</td><td>При ошибках создания сокета, установки таймаута или подключения</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>Адрес сервера </td></tr>
+    <tr><td class="paramname">port</td><td>Порт сервера </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Дескриптор установленного сокета </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">runtime_error</td><td>При ошибках создания сокета, установки таймаута или подключения</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Создает TCP-сокет, устанавливает таймаут на прием данных, преобразует адрес и устанавливает соединение с сервером. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8cpp_source.html">client.cpp</a> строка <a class="el" href="client_8cpp_source.html#l00464">464</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="client_8cpp_source.html#l00406">handleNetworkError()</a>, <a class="el" href="client_8h_source.html#l00328">sock</a> и <a class="el" href="client_8h_source.html#l00329">timeout</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="client_8cpp_source.html#l00692">ClientApplication::processDataExchange()</a>.</p>
+
+</div>
+</div>
+<a id="a05f153d1ee4d3698193aa3ea756ad136" name="a05f153d1ee4d3698193aa3ea756ad136"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05f153d1ee4d3698193aa3ea756ad136">&#9670;&#160;</a></span>exchangeData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vector&lt; int64_t &gt; NetworkClient::exchangeData </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sock</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_vector_data.html">VectorData</a> &amp;&#160;</td>
+          <td class="paramname"><em>vectors</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Обмен данными с сервером </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sock</td><td>Дескриптор сокета </td></tr>
+    <tr><td class="paramname">vectors</td><td>Векторные данные для отправки </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Вектор результатов вычислений для каждого отправленного вектора </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">runtime_error</td><td>При ошибках отправки или приема данных</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sock</td><td>Дескриптор сокета </td></tr>
+    <tr><td class="paramname">vectors</td><td>Векторные данные для отправки </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Вектор результатов вычислений для каждого отправленного вектора </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">runtime_error</td><td>При ошибках отправки или приема данных</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Процесс обмена данными:</p><ol type="1">
+<li>Отправка количества векторов (little-endian)</li>
+<li>Для каждого вектора: a. Отправка размера вектора (little-endian) b. Отправка всех элементов вектора (little-endian) c. Получение результата вычислений для вектора (little-endian)</li>
+<li>Возврат всех полученных результатов </li>
+</ol>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8cpp_source.html">client.cpp</a> строка <a class="el" href="client_8cpp_source.html#l00552">552</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="client_8h_source.html#l00163">VectorData::getVector()</a>, <a class="el" href="client_8h_source.html#l00150">VectorData::getVectorCount()</a>, <a class="el" href="client_8cpp_source.html#l00406">handleNetworkError()</a>, <a class="el" href="client_8cpp_source.html#l00440">receiveLittleEndianInt64()</a>, <a class="el" href="client_8cpp_source.html#l00416">sendLittleEndian()</a> и <a class="el" href="client_8h_source.html#l00328">sock</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="client_8cpp_source.html#l00692">ClientApplication::processDataExchange()</a>.</p>
+
+</div>
+</div>
+<a id="ab0d552891103bcb5f4ea6d59103ae50d" name="ab0d552891103bcb5f4ea6d59103ae50d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0d552891103bcb5f4ea6d59103ae50d">&#9670;&#160;</a></span>handleNetworkError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NetworkClient::handleNetworkError </td>
+          <td>(</td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>error</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Обработать сетевую ошибку </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">error</td><td>Описание ошибки </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">runtime_error</td><td>с комбинированным сообщением об ошибке</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">error</td><td>Описание ошибки </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">runtime_error</td><td>с комбинированным сообщением об ошибке</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Комбинирует описание ошибки с текстом системной ошибки из errno. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8cpp_source.html">client.cpp</a> строка <a class="el" href="client_8cpp_source.html#l00406">406</a></p>
+
+<p class="reference">Используется в <a class="el" href="client_8cpp_source.html#l00512">authenticate()</a>, <a class="el" href="client_8cpp_source.html#l00464">connectToServer()</a>, <a class="el" href="client_8cpp_source.html#l00552">exchangeData()</a> и <a class="el" href="client_8cpp_source.html#l00440">receiveLittleEndianInt64()</a>.</p>
+
+</div>
+</div>
+<a id="a059a03df70e410a07ab570a06c7c7d1d" name="a059a03df70e410a07ab570a06c7c7d1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a059a03df70e410a07ab570a06c7c7d1d">&#9670;&#160;</a></span>receiveLittleEndianInt64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64_t NetworkClient::receiveLittleEndianInt64 </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sock</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Получить 64-битное значение в формате little-endian. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sock</td><td>Дескриптор сокета </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Полученное значение </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">runtime_error</td><td>При ошибках приема или неполных данных </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8cpp_source.html">client.cpp</a> строка <a class="el" href="client_8cpp_source.html#l00440">440</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="client_8cpp_source.html#l00406">handleNetworkError()</a> и <a class="el" href="client_8h_source.html#l00328">sock</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="client_8cpp_source.html#l00552">exchangeData()</a>.</p>
+
+</div>
+</div>
+<a id="a6b3d3230db60e8eda4811cd8df3d55bc" name="a6b3d3230db60e8eda4811cd8df3d55bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b3d3230db60e8eda4811cd8df3d55bc">&#9670;&#160;</a></span>sendLittleEndian() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NetworkClient::sendLittleEndian </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sock</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Отправить 64-битное значение в формате little-endian. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Значение для отправки </td></tr>
+    <tr><td class="paramname">sock</td><td>Дескриптор сокета </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true если отправка успешна, false в противном случае </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8cpp_source.html">client.cpp</a> строка <a class="el" href="client_8cpp_source.html#l00428">428</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="client_8h_source.html#l00328">sock</a>.</p>
+
+</div>
+</div>
+<a id="a2cef8aaf13e2c43ad1ad5a3e2c886aad" name="a2cef8aaf13e2c43ad1ad5a3e2c886aad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cef8aaf13e2c43ad1ad5a3e2c886aad">&#9670;&#160;</a></span>sendLittleEndian() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool NetworkClient::sendLittleEndian </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>sock</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Отправить 32-битное значение в формате little-endian. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Значение для отправки </td></tr>
+    <tr><td class="paramname">sock</td><td>Дескриптор сокета </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true если отправка успешна, false в противном случае </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8cpp_source.html">client.cpp</a> строка <a class="el" href="client_8cpp_source.html#l00416">416</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="client_8h_source.html#l00328">sock</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="client_8cpp_source.html#l00552">exchangeData()</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Данные класса</h2>
+<a id="a684bcf2463751d2f27bd05bdcaf6e347" name="a684bcf2463751d2f27bd05bdcaf6e347"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a684bcf2463751d2f27bd05bdcaf6e347">&#9670;&#160;</a></span>sock</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int NetworkClient::sock</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Дескриптор сокета </p>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8h_source.html">client.h</a> строка <a class="el" href="client_8h_source.html#l00328">328</a></p>
+
+<p class="reference">Используется в <a class="el" href="client_8cpp_source.html#l00512">authenticate()</a>, <a class="el" href="client_8cpp_source.html#l00600">closeConnection()</a>, <a class="el" href="client_8cpp_source.html#l00464">connectToServer()</a>, <a class="el" href="client_8cpp_source.html#l00552">exchangeData()</a>, <a class="el" href="client_8cpp_source.html#l00440">receiveLittleEndianInt64()</a>, <a class="el" href="client_8cpp_source.html#l00428">sendLittleEndian()</a>, <a class="el" href="client_8cpp_source.html#l00416">sendLittleEndian()</a> и <a class="el" href="client_8cpp_source.html#l00393">~NetworkClient()</a>.</p>
+
+</div>
+</div>
+<a id="a3bea1a7afadb7e111d1e3661df835f26" name="a3bea1a7afadb7e111d1e3661df835f26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bea1a7afadb7e111d1e3661df835f26">&#9670;&#160;</a></span>timeout</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct timeval NetworkClient::timeout</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Таймаут для сетевых операций </p>
+
+<p class="definition">См. определение в файле <a class="el" href="client_8h_source.html">client.h</a> строка <a class="el" href="client_8h_source.html#l00329">329</a></p>
+
+<p class="reference">Используется в <a class="el" href="client_8cpp_source.html#l00464">connectToServer()</a> и <a class="el" href="client_8cpp_source.html#l00383">NetworkClient()</a>.</p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li><a class="el" href="client_8h_source.html">client.h</a></li>
+<li><a class="el" href="client_8cpp_source.html">client.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="class_network_client.html">NetworkClient</a></li>
+    <li class="footer">Документация по Клиентское приложение для обработки векторных данных. Последние изменения: Пн 29 Дек 2025 01:04:40. Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

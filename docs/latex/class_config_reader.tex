@@ -1,0 +1,123 @@
+\doxysection{Класс Config\+Reader}
+\hypertarget{class_config_reader}{}\label{class_config_reader}\index{ConfigReader@{ConfigReader}}
+
+
+Класс для чтения конфигурационных файлов  
+
+
+
+
+{\ttfamily \#include $<$client.\+h$>$}
+
+\doxysubsubsection*{Открытые статические члены}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{struct_auth_data}{Auth\+Data}} \mbox{\hyperlink{class_config_reader_a17bed15688b3c644fdde3afd66ee23e8}{read\+Auth\+Data}} (const string \&filename)
+\begin{DoxyCompactList}\small\item\em Прочитать данные аутентификации из файла \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые статические члены}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{class_config_reader_a03d5920182e5305c1a2853e819414079}{validate\+Auth\+Format}} (const string \&line)
+\begin{DoxyCompactList}\small\item\em Проверить формат строки аутентификации \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс для чтения конфигурационных файлов 
+
+Читает файлы аутентификации в формате "{}логин\+:пароль"{} и извлекает данные для входа. 
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00198}{198}}
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{class_config_reader_a17bed15688b3c644fdde3afd66ee23e8}\label{class_config_reader_a17bed15688b3c644fdde3afd66ee23e8} 
+\index{ConfigReader@{ConfigReader}!readAuthData@{readAuthData}}
+\index{readAuthData@{readAuthData}!ConfigReader@{ConfigReader}}
+\doxysubsubsection{\texorpdfstring{readAuthData()}{readAuthData()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_auth_data}{Auth\+Data}} Config\+Reader\+::read\+Auth\+Data (\begin{DoxyParamCaption}\item[{const string \&}]{filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Прочитать данные аутентификации из файла 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em filename} & Имя файла с данными аутентификации \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Структура \doxylink{struct_auth_data}{Auth\+Data} с логином и паролем 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках открытия файла или неверном формате\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em filename} & Имя файла с данными аутентификации \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Структура \doxylink{struct_auth_data}{Auth\+Data} с логином и паролем 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках открытия файла или неверном формате\\
+\hline
+\end{DoxyExceptions}
+Ожидает формат файла\+: "{}логин\+:пароль"{} в первой строке. Проверяет, что оба поля не пустые. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00135}{135}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00110}{Auth\+Data\+::get\+Login()}}, \mbox{\hyperlink{client_8h_source_l00116}{Auth\+Data\+::get\+Password()}}, \mbox{\hyperlink{client_8h_source_l00122}{Auth\+Data\+::set\+Login()}}, \mbox{\hyperlink{client_8h_source_l00128}{Auth\+Data\+::set\+Password()}} и \mbox{\hyperlink{client_8cpp_source_l00122}{validate\+Auth\+Format()}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00675}{Client\+Application\+::process\+Authentication()}}.
+
+\Hypertarget{class_config_reader_a03d5920182e5305c1a2853e819414079}\label{class_config_reader_a03d5920182e5305c1a2853e819414079} 
+\index{ConfigReader@{ConfigReader}!validateAuthFormat@{validateAuthFormat}}
+\index{validateAuthFormat@{validateAuthFormat}!ConfigReader@{ConfigReader}}
+\doxysubsubsection{\texorpdfstring{validateAuthFormat()}{validateAuthFormat()}}
+{\footnotesize\ttfamily bool Config\+Reader\+::validate\+Auth\+Format (\begin{DoxyParamCaption}\item[{const string \&}]{line }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Проверить формат строки аутентификации 
+
+Реализация класса \doxylink{class_config_reader}{Config\+Reader}.
+
+
+\begin{DoxyParams}{Аргументы}
+{\em line} & Строка для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+true если строка содержит двоеточие, false в противном случае
+\end{DoxyReturn}
+Проверить формат строки аутентификации 
+\begin{DoxyParams}{Аргументы}
+{\em line} & Строка для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+true если строка содержит двоеточие, false в противном случае
+\end{DoxyReturn}
+Проверяет, что строка содержит символ двоеточия, разделяющий логин и пароль. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00122}{122}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00135}{read\+Auth\+Data()}}.
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{client_8h}{client.\+h}}\item 
+\mbox{\hyperlink{client_8cpp}{client.\+cpp}}\end{DoxyCompactItemize}

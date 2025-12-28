@@ -1,0 +1,189 @@
+\doxysection{Структура Auth\+Data}
+\hypertarget{struct_auth_data}{}\label{struct_auth_data}\index{AuthData@{AuthData}}
+
+
+Структура для хранения данных аутентификации  
+
+
+
+
+{\ttfamily \#include $<$client.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{struct_auth_data_afb30b15839f8fb9287280274989f6458}{get\+Login}} () const
+\begin{DoxyCompactList}\small\item\em Получить логин пользователя \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{struct_auth_data_a18777ba3e77ddf8788bcf7b39bbcf047}{get\+Password}} () const
+\begin{DoxyCompactList}\small\item\em Получить пароль пользователя \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{struct_auth_data_a915720008f798f2c5859b2c743f37d24}{set\+Login}} (const string \&l)
+\begin{DoxyCompactList}\small\item\em Установить логин пользователя \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{struct_auth_data_a48b7ca835dc9b596c60140fd43c4efe8}{set\+Password}} (const string \&p)
+\begin{DoxyCompactList}\small\item\em Установить пароль пользователя \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые атрибуты}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{struct_auth_data_a322e9096493ff396281c554be8e0e15e}{login}}
+\begin{DoxyCompactList}\small\item\em Логин пользователя \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{struct_auth_data_adc15aaf9dfbcdfb9a792744b1df9941f}{password}}
+\begin{DoxyCompactList}\small\item\em Пароль пользователя \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Структура для хранения данных аутентификации 
+
+Содержит логин и пароль пользователя, загруженные из файла конфигурации. 
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00102}{102}}
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{struct_auth_data_afb30b15839f8fb9287280274989f6458}\label{struct_auth_data_afb30b15839f8fb9287280274989f6458} 
+\index{AuthData@{AuthData}!getLogin@{getLogin}}
+\index{getLogin@{getLogin}!AuthData@{AuthData}}
+\doxysubsubsection{\texorpdfstring{getLogin()}{getLogin()}}
+{\footnotesize\ttfamily string Auth\+Data\+::get\+Login (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Получить логин пользователя 
+
+\begin{DoxyReturn}{Возвращает}
+Логин пользователя 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00110}{110}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00103}{login}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00675}{Client\+Application\+::process\+Authentication()}}, \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}} и \mbox{\hyperlink{client_8cpp_source_l00135}{Config\+Reader\+::read\+Auth\+Data()}}.
+
+\Hypertarget{struct_auth_data_a18777ba3e77ddf8788bcf7b39bbcf047}\label{struct_auth_data_a18777ba3e77ddf8788bcf7b39bbcf047} 
+\index{AuthData@{AuthData}!getPassword@{getPassword}}
+\index{getPassword@{getPassword}!AuthData@{AuthData}}
+\doxysubsubsection{\texorpdfstring{getPassword()}{getPassword()}}
+{\footnotesize\ttfamily string Auth\+Data\+::get\+Password (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Получить пароль пользователя 
+
+\begin{DoxyReturn}{Возвращает}
+Пароль пользователя 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00116}{116}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00104}{password}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}} и \mbox{\hyperlink{client_8cpp_source_l00135}{Config\+Reader\+::read\+Auth\+Data()}}.
+
+\Hypertarget{struct_auth_data_a915720008f798f2c5859b2c743f37d24}\label{struct_auth_data_a915720008f798f2c5859b2c743f37d24} 
+\index{AuthData@{AuthData}!setLogin@{setLogin}}
+\index{setLogin@{setLogin}!AuthData@{AuthData}}
+\doxysubsubsection{\texorpdfstring{setLogin()}{setLogin()}}
+{\footnotesize\ttfamily void Auth\+Data\+::set\+Login (\begin{DoxyParamCaption}\item[{const string \&}]{l }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Установить логин пользователя 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em l} & Новый логин пользователя \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00122}{122}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00103}{login}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00135}{Config\+Reader\+::read\+Auth\+Data()}}.
+
+\Hypertarget{struct_auth_data_a48b7ca835dc9b596c60140fd43c4efe8}\label{struct_auth_data_a48b7ca835dc9b596c60140fd43c4efe8} 
+\index{AuthData@{AuthData}!setPassword@{setPassword}}
+\index{setPassword@{setPassword}!AuthData@{AuthData}}
+\doxysubsubsection{\texorpdfstring{setPassword()}{setPassword()}}
+{\footnotesize\ttfamily void Auth\+Data\+::set\+Password (\begin{DoxyParamCaption}\item[{const string \&}]{p }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Установить пароль пользователя 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em p} & Новый пароль пользователя \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00128}{128}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00104}{password}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00135}{Config\+Reader\+::read\+Auth\+Data()}}.
+
+
+
+\doxysubsection{Данные класса}
+\Hypertarget{struct_auth_data_a322e9096493ff396281c554be8e0e15e}\label{struct_auth_data_a322e9096493ff396281c554be8e0e15e} 
+\index{AuthData@{AuthData}!login@{login}}
+\index{login@{login}!AuthData@{AuthData}}
+\doxysubsubsection{\texorpdfstring{login}{login}}
+{\footnotesize\ttfamily string Auth\+Data\+::login}
+
+
+
+Логин пользователя 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00103}{103}}
+
+
+
+Используется в \mbox{\hyperlink{client_8h_source_l00110}{get\+Login()}} и \mbox{\hyperlink{client_8h_source_l00122}{set\+Login()}}.
+
+\Hypertarget{struct_auth_data_adc15aaf9dfbcdfb9a792744b1df9941f}\label{struct_auth_data_adc15aaf9dfbcdfb9a792744b1df9941f} 
+\index{AuthData@{AuthData}!password@{password}}
+\index{password@{password}!AuthData@{AuthData}}
+\doxysubsubsection{\texorpdfstring{password}{password}}
+{\footnotesize\ttfamily string Auth\+Data\+::password}
+
+
+
+Пароль пользователя 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00104}{104}}
+
+
+
+Используется в \mbox{\hyperlink{client_8h_source_l00116}{get\+Password()}} и \mbox{\hyperlink{client_8h_source_l00128}{set\+Password()}}.
+
+
+
+Объявления и описания членов структуры находятся в файле\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{client_8h}{client.\+h}}\end{DoxyCompactItemize}

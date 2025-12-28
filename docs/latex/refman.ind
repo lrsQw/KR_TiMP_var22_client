@@ -1,0 +1,269 @@
+\begin{theindex}
+
+  \item {\texorpdfstring{$\sim$}{\string~}NetworkClient}
+    \subitem {NetworkClient}, \hyperpage{31}
+
+  \indexspace
+
+  \item {addVector}
+    \subitem {VectorData}, \hyperpage{41}
+  \item {AuthData}, \hyperpage{5}
+    \subitem {getLogin}, \hyperpage{6}
+    \subitem {getPassword}, \hyperpage{6}
+    \subitem {login}, \hyperpage{7}
+    \subitem {password}, \hyperpage{7}
+    \subitem {setLogin}, \hyperpage{6}
+    \subitem {setPassword}, \hyperpage{6}
+  \item {authData}
+    \subitem {ClientApplication}, \hyperpage{12}
+  \item {authenticate}
+    \subitem {NetworkClient}, \hyperpage{32}
+  \item {authFile}
+    \subitem {ClientParams}, \hyperpage{16}
+
+  \indexspace
+
+  \item {cleanup}
+    \subitem {ClientApplication}, \hyperpage{9}
+  \item {client.cpp}, \hyperpage{43}
+    \subitem {main}, \hyperpage{44}
+  \item {client.h}, \hyperpage{50}
+    \subitem {DEFAULT\_AUTH\_FILE}, \hyperpage{52}
+    \subitem {DEFAULT\_PORT}, \hyperpage{52}
+    \subitem {SALT\_BITS}, \hyperpage{52}
+    \subitem {SALT\_HEX\_LEN}, \hyperpage{53}
+  \item {ClientApplication}, \hyperpage{8}
+    \subitem {authData}, \hyperpage{12}
+    \subitem {cleanup}, \hyperpage{9}
+    \subitem {ClientApplication}, \hyperpage{9}
+    \subitem {initialize}, \hyperpage{9}
+    \subitem {params}, \hyperpage{12}
+    \subitem {processAuthentication}, \hyperpage{9}
+    \subitem {processDataExchange}, \hyperpage{10}
+    \subitem {results}, \hyperpage{12}
+    \subitem {run}, \hyperpage{11}
+    \subitem {saveResults}, \hyperpage{11}
+    \subitem {vectors}, \hyperpage{13}
+  \item {ClientParams}, \hyperpage{13}
+    \subitem {authFile}, \hyperpage{16}
+    \subitem {getAuthFile}, \hyperpage{14}
+    \subitem {getInputFile}, \hyperpage{14}
+    \subitem {getOutputFile}, \hyperpage{14}
+    \subitem {getServerAddress}, \hyperpage{15}
+    \subitem {getServerPort}, \hyperpage{15}
+    \subitem {inputFile}, \hyperpage{16}
+    \subitem {isShowHelp}, \hyperpage{15}
+    \subitem {outputFile}, \hyperpage{16}
+    \subitem {serverAddress}, \hyperpage{16}
+    \subitem {serverPort}, \hyperpage{17}
+    \subitem {showHelp}, \hyperpage{17}
+  \item {closeConnection}
+    \subitem {NetworkClient}, \hyperpage{33}
+  \item {CommandLineParser}, \hyperpage{17}
+    \subitem {parse}, \hyperpage{18}
+    \subitem {showHelp}, \hyperpage{19}
+  \item {computeSHA224}
+    \subitem {CryptoUtils}, \hyperpage{23}
+  \item {ConfigReader}, \hyperpage{20}
+    \subitem {readAuthData}, \hyperpage{20}
+    \subitem {validateAuthFormat}, \hyperpage{21}
+  \item {connectToServer}
+    \subitem {NetworkClient}, \hyperpage{33}
+  \item {CryptoUtils}, \hyperpage{22}
+    \subitem {computeSHA224}, \hyperpage{23}
+    \subitem {ensureHexLength}, \hyperpage{23}
+    \subitem {generateSalt}, \hyperpage{24}
+    \subitem {toUpperCase}, \hyperpage{24}
+
+  \indexspace
+
+  \item {DEFAULT\_AUTH\_FILE}
+    \subitem {client.h}, \hyperpage{52}
+  \item {DEFAULT\_PORT}
+    \subitem {client.h}, \hyperpage{52}
+
+  \indexspace
+
+  \item {ensureHexLength}
+    \subitem {CryptoUtils}, \hyperpage{23}
+  \item {ErrorHandler}, \hyperpage{25}
+    \subitem {handleAuthenticationError}, \hyperpage{26}
+    \subitem {handleFileError}, \hyperpage{26}
+    \subitem {handleGenericError}, \hyperpage{26}
+    \subitem {handleNetworkError}, \hyperpage{27}
+    \subitem {logError}, \hyperpage{27}
+  \item {exchangeData}
+    \subitem {NetworkClient}, \hyperpage{34}
+
+  \indexspace
+
+  \item {FileReader}, \hyperpage{27}
+    \subitem {parseVector}, \hyperpage{28}
+    \subitem {readVectors}, \hyperpage{29}
+    \subitem {validateFileFormat}, \hyperpage{29}
+
+  \indexspace
+
+  \item {generateSalt}
+    \subitem {CryptoUtils}, \hyperpage{24}
+  \item {getAuthFile}
+    \subitem {ClientParams}, \hyperpage{14}
+  \item {getInputFile}
+    \subitem {ClientParams}, \hyperpage{14}
+  \item {getLogin}
+    \subitem {AuthData}, \hyperpage{6}
+  \item {getOutputFile}
+    \subitem {ClientParams}, \hyperpage{14}
+  \item {getPassword}
+    \subitem {AuthData}, \hyperpage{6}
+  \item {getServerAddress}
+    \subitem {ClientParams}, \hyperpage{15}
+  \item {getServerPort}
+    \subitem {ClientParams}, \hyperpage{15}
+  \item {getVector}
+    \subitem {VectorData}, \hyperpage{41}
+  \item {getVectorCount}
+    \subitem {VectorData}, \hyperpage{42}
+  \item {getVectors}
+    \subitem {VectorData}, \hyperpage{42}
+
+  \indexspace
+
+  \item {handleAuthenticationError}
+    \subitem {ErrorHandler}, \hyperpage{26}
+  \item {handleFileError}
+    \subitem {ErrorHandler}, \hyperpage{26}
+  \item {handleGenericError}
+    \subitem {ErrorHandler}, \hyperpage{26}
+  \item {handleNetworkError}
+    \subitem {ErrorHandler}, \hyperpage{27}
+    \subitem {NetworkClient}, \hyperpage{35}
+
+  \indexspace
+
+  \item {initialize}
+    \subitem {ClientApplication}, \hyperpage{9}
+  \item {inputFile}
+    \subitem {ClientParams}, \hyperpage{16}
+  \item {isShowHelp}
+    \subitem {ClientParams}, \hyperpage{15}
+
+  \indexspace
+
+  \item {logError}
+    \subitem {ErrorHandler}, \hyperpage{27}
+  \item {login}
+    \subitem {AuthData}, \hyperpage{7}
+
+  \indexspace
+
+  \item {main}
+    \subitem {client.cpp}, \hyperpage{44}
+
+  \indexspace
+
+  \item {NetworkClient}, \hyperpage{30}
+    \subitem {\texorpdfstring{$\sim$}{\string~}NetworkClient}, 
+		\hyperpage{31}
+    \subitem {authenticate}, \hyperpage{32}
+    \subitem {closeConnection}, \hyperpage{33}
+    \subitem {connectToServer}, \hyperpage{33}
+    \subitem {exchangeData}, \hyperpage{34}
+    \subitem {handleNetworkError}, \hyperpage{35}
+    \subitem {NetworkClient}, \hyperpage{31}
+    \subitem {receiveLittleEndianInt64}, \hyperpage{36}
+    \subitem {sendLittleEndian}, \hyperpage{36, 37}
+    \subitem {sock}, \hyperpage{37}
+    \subitem {timeout}, \hyperpage{37}
+
+  \indexspace
+
+  \item {outputFile}
+    \subitem {ClientParams}, \hyperpage{16}
+
+  \indexspace
+
+  \item {params}
+    \subitem {ClientApplication}, \hyperpage{12}
+  \item {parse}
+    \subitem {CommandLineParser}, \hyperpage{18}
+  \item {parseVector}
+    \subitem {FileReader}, \hyperpage{28}
+  \item {password}
+    \subitem {AuthData}, \hyperpage{7}
+  \item {processAuthentication}
+    \subitem {ClientApplication}, \hyperpage{9}
+  \item {processDataExchange}
+    \subitem {ClientApplication}, \hyperpage{10}
+
+  \indexspace
+
+  \item {readAuthData}
+    \subitem {ConfigReader}, \hyperpage{20}
+  \item {readVectors}
+    \subitem {FileReader}, \hyperpage{29}
+  \item {receiveLittleEndianInt64}
+    \subitem {NetworkClient}, \hyperpage{36}
+  \item {results}
+    \subitem {ClientApplication}, \hyperpage{12}
+  \item {ResultWriter}, \hyperpage{38}
+    \subitem {writeLittleEndian}, \hyperpage{38, 39}
+    \subitem {writeResults}, \hyperpage{39}
+  \item {run}
+    \subitem {ClientApplication}, \hyperpage{11}
+
+  \indexspace
+
+  \item {SALT\_BITS}
+    \subitem {client.h}, \hyperpage{52}
+  \item {SALT\_HEX\_LEN}
+    \subitem {client.h}, \hyperpage{53}
+  \item {saveResults}
+    \subitem {ClientApplication}, \hyperpage{11}
+  \item {sendLittleEndian}
+    \subitem {NetworkClient}, \hyperpage{36, 37}
+  \item {serverAddress}
+    \subitem {ClientParams}, \hyperpage{16}
+  \item {serverPort}
+    \subitem {ClientParams}, \hyperpage{17}
+  \item {setLogin}
+    \subitem {AuthData}, \hyperpage{6}
+  \item {setPassword}
+    \subitem {AuthData}, \hyperpage{6}
+  \item {showHelp}
+    \subitem {ClientParams}, \hyperpage{17}
+    \subitem {CommandLineParser}, \hyperpage{19}
+  \item {sock}
+    \subitem {NetworkClient}, \hyperpage{37}
+
+  \indexspace
+
+  \item {timeout}
+    \subitem {NetworkClient}, \hyperpage{37}
+  \item {toUpperCase}
+    \subitem {CryptoUtils}, \hyperpage{24}
+
+  \indexspace
+
+  \item {validateAuthFormat}
+    \subitem {ConfigReader}, \hyperpage{21}
+  \item {validateFileFormat}
+    \subitem {FileReader}, \hyperpage{29}
+  \item {VectorData}, \hyperpage{40}
+    \subitem {addVector}, \hyperpage{41}
+    \subitem {getVector}, \hyperpage{41}
+    \subitem {getVectorCount}, \hyperpage{42}
+    \subitem {getVectors}, \hyperpage{42}
+    \subitem {vectors}, \hyperpage{42}
+  \item {vectors}
+    \subitem {ClientApplication}, \hyperpage{13}
+    \subitem {VectorData}, \hyperpage{42}
+
+  \indexspace
+
+  \item {writeLittleEndian}
+    \subitem {ResultWriter}, \hyperpage{38, 39}
+  \item {writeResults}
+    \subitem {ResultWriter}, \hyperpage{39}
+
+\end{theindex}

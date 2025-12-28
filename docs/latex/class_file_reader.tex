@@ -1,0 +1,155 @@
+\doxysection{Класс File\+Reader}
+\hypertarget{class_file_reader}{}\label{class_file_reader}\index{FileReader@{FileReader}}
+
+
+Класс для работы с файлами данных  
+
+
+
+
+{\ttfamily \#include $<$client.\+h$>$}
+
+\doxysubsubsection*{Открытые статические члены}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{struct_vector_data}{Vector\+Data}} \mbox{\hyperlink{class_file_reader_a300f18968e27057f3be98a00a3038272}{read\+Vectors}} (const string \&filename)
+\begin{DoxyCompactList}\small\item\em Прочитать векторы из файла \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые статические члены}
+\begin{DoxyCompactItemize}
+\item 
+static vector$<$ int64\+\_\+t $>$ \mbox{\hyperlink{class_file_reader_ae4ef8482160e93abe294c65bfdae5c50}{parse\+Vector}} (const string \&line)
+\begin{DoxyCompactList}\small\item\em Разобрать строку с векторными данными \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{class_file_reader_a5cc6018e70915c0a4bc15e81678c5504}{validate\+File\+Format}} (const string \&filename)
+\begin{DoxyCompactList}\small\item\em Проверить формат файла \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс для работы с файлами данных 
+
+Читает векторные данные из текстовых файлов в формате\+:
+\begin{DoxyItemize}
+\item Первая строка\+: количество векторов
+\item Для каждого вектора\+: размер вектора, затем значения через пробел 
+\end{DoxyItemize}
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00263}{263}}
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{class_file_reader_ae4ef8482160e93abe294c65bfdae5c50}\label{class_file_reader_ae4ef8482160e93abe294c65bfdae5c50} 
+\index{FileReader@{FileReader}!parseVector@{parseVector}}
+\index{parseVector@{parseVector}!FileReader@{FileReader}}
+\doxysubsubsection{\texorpdfstring{parseVector()}{parseVector()}}
+{\footnotesize\ttfamily vector$<$ int64\+\_\+t $>$ File\+Reader\+::parse\+Vector (\begin{DoxyParamCaption}\item[{const string \&}]{line }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Разобрать строку с векторными данными 
+
+Реализация класса \doxylink{class_file_reader}{File\+Reader}.
+
+
+\begin{DoxyParams}{Аргументы}
+{\em line} & Строка для разбора \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Вектор 64-\/битных целых чисел
+\end{DoxyReturn}
+Разобрать строку с векторными данными 
+\begin{DoxyParams}{Аргументы}
+{\em line} & Строка для разбора \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Вектор 64-\/битных целых чисел
+\end{DoxyReturn}
+Разбивает строку по пробелам и преобразует каждую подстроку в int64\+\_\+t. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00252}{252}}
+
+\Hypertarget{class_file_reader_a300f18968e27057f3be98a00a3038272}\label{class_file_reader_a300f18968e27057f3be98a00a3038272} 
+\index{FileReader@{FileReader}!readVectors@{readVectors}}
+\index{readVectors@{readVectors}!FileReader@{FileReader}}
+\doxysubsubsection{\texorpdfstring{readVectors()}{readVectors()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_vector_data}{Vector\+Data}} File\+Reader\+::read\+Vectors (\begin{DoxyParamCaption}\item[{const string \&}]{filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Прочитать векторы из файла 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em filename} & Имя входного файла \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Структура \doxylink{struct_vector_data}{Vector\+Data} с прочитанными векторами 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках открытия файла или неверном формате\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em filename} & Имя входного файла \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Структура \doxylink{struct_vector_data}{Vector\+Data} с прочитанными векторами 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках открытия файла или неверном формате\\
+\hline
+\end{DoxyExceptions}
+Ожидает формат файла\+:
+\begin{DoxyItemize}
+\item Первая строка\+: количество векторов (uint32\+\_\+t)
+\item Для каждого вектора\+: строка с размером вектора и его значениями через пробел 
+\end{DoxyItemize}
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00282}{282}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00156}{Vector\+Data\+::add\+Vector()}} и \mbox{\hyperlink{client_8cpp_source_l00267}{validate\+File\+Format()}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}}.
+
+\Hypertarget{class_file_reader_a5cc6018e70915c0a4bc15e81678c5504}\label{class_file_reader_a5cc6018e70915c0a4bc15e81678c5504} 
+\index{FileReader@{FileReader}!validateFileFormat@{validateFileFormat}}
+\index{validateFileFormat@{validateFileFormat}!FileReader@{FileReader}}
+\doxysubsubsection{\texorpdfstring{validateFileFormat()}{validateFileFormat()}}
+{\footnotesize\ttfamily bool File\+Reader\+::validate\+File\+Format (\begin{DoxyParamCaption}\item[{const string \&}]{filename }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Проверить формат файла 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em filename} & Имя файла для проверки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+true если файл можно открыть, false в противном случае 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00267}{267}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00282}{read\+Vectors()}}.
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{client_8h}{client.\+h}}\item 
+\mbox{\hyperlink{client_8cpp}{client.\+cpp}}\end{DoxyCompactItemize}

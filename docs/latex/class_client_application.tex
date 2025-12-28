@@ -1,0 +1,367 @@
+\doxysection{Класс Client\+Application}
+\hypertarget{class_client_application}{}\label{class_client_application}\index{ClientApplication@{ClientApplication}}
+
+
+Главный класс приложения  
+
+
+
+
+{\ttfamily \#include $<$client.\+h$>$}
+
+
+
+Граф связей класса Client\+Application\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=331pt]{class_client_application__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_client_application_a1bfcd796d8f767851d2fab316913cfce}{Client\+Application}} ()=default
+\begin{DoxyCompactList}\small\item\em Конструктор по умолчанию \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_client_application_abb369b98f6b77c6b8546339bd335265f}{run}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Запустить приложение \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые члены}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_client_application_a34e2cbd364af40eb1921cf52fa6d2852}{initialize}} ()
+\begin{DoxyCompactList}\small\item\em Инициализация приложения Выводит информацию о параметрах запуска. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_client_application_a53cb38bb382e5498e9411093aa164b3e}{process\+Authentication}} ()
+\begin{DoxyCompactList}\small\item\em Обработать аутентификацию Читает данные аутентификации из файла. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_client_application_a633399ac868bea6823ecf18466a741e6}{process\+Data\+Exchange}} ()
+\begin{DoxyCompactList}\small\item\em Обработать обмен данными с сервером Подключается к серверу, выполняет аутентификацию, отправляет данные и получает результаты. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_client_application_aa45b54ecf3ae919abc91c66e7950822a}{save\+Results}} ()
+\begin{DoxyCompactList}\small\item\em Сохранить результаты Записывает полученные результаты в выходной файл. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_client_application_a7acc1fca1e78ada09d67d0090f9bf627}{cleanup}} ()
+\begin{DoxyCompactList}\small\item\em Очистка ресурсов Освобождает ресурсы при завершении работы. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{struct_client_params}{Client\+Params}} \mbox{\hyperlink{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}{params}}
+\begin{DoxyCompactList}\small\item\em Параметры приложения \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_auth_data}{Auth\+Data}} \mbox{\hyperlink{class_client_application_a74b84e40be2c011fc119daebad0fa4f4}{auth\+Data}}
+\begin{DoxyCompactList}\small\item\em Данные аутентификации \end{DoxyCompactList}\item 
+\mbox{\hyperlink{struct_vector_data}{Vector\+Data}} \mbox{\hyperlink{class_client_application_a226d78be67ad711e1598b6a32d70e3f3}{vectors}}
+\begin{DoxyCompactList}\small\item\em Входные векторные данные \end{DoxyCompactList}\item 
+vector$<$ int64\+\_\+t $>$ \mbox{\hyperlink{class_client_application_a2762b48d700c098eeaceaafdbdd8686d}{results}}
+\begin{DoxyCompactList}\small\item\em Результаты вычислений \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Главный класс приложения 
+
+Координирует работу всех компонентов приложения\+: разбор параметров, чтение данных, сетевой обмен, сохранение результатов. 
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00455}{455}}
+
+
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{class_client_application_a1bfcd796d8f767851d2fab316913cfce}\label{class_client_application_a1bfcd796d8f767851d2fab316913cfce} 
+\index{ClientApplication@{ClientApplication}!ClientApplication@{ClientApplication}}
+\index{ClientApplication@{ClientApplication}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{ClientApplication()}{ClientApplication()}}
+{\footnotesize\ttfamily Client\+Application\+::\+Client\+Application (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Конструктор по умолчанию 
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{class_client_application_a7acc1fca1e78ada09d67d0090f9bf627}\label{class_client_application_a7acc1fca1e78ada09d67d0090f9bf627} 
+\index{ClientApplication@{ClientApplication}!cleanup@{cleanup}}
+\index{cleanup@{cleanup}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{cleanup()}{cleanup()}}
+{\footnotesize\ttfamily void Client\+Application\+::cleanup (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Очистка ресурсов Освобождает ресурсы при завершении работы. 
+
+Очистка ресурсов
+
+Освобождает ресурсы при завершении работы приложения. В текущей реализации не выполняет действий, но оставлена для будущего расширения. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00737}{737}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00759}{run()}}.
+
+\Hypertarget{class_client_application_a34e2cbd364af40eb1921cf52fa6d2852}\label{class_client_application_a34e2cbd364af40eb1921cf52fa6d2852} 
+\index{ClientApplication@{ClientApplication}!initialize@{initialize}}
+\index{initialize@{initialize}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{initialize()}{initialize()}}
+{\footnotesize\ttfamily void Client\+Application\+::initialize (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Инициализация приложения Выводит информацию о параметрах запуска. 
+
+Реализация класса \doxylink{class_client_application}{Client\+Application}.
+
+Инициализация приложения
+
+Выводит информацию о параметрах запуска приложения для отладки и логирования. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00660}{660}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00088}{Client\+Params\+::get\+Auth\+File()}}, \mbox{\hyperlink{client_8h_source_l00076}{Client\+Params\+::get\+Input\+File()}}, \mbox{\hyperlink{client_8h_source_l00082}{Client\+Params\+::get\+Output\+File()}}, \mbox{\hyperlink{client_8h_source_l00064}{Client\+Params\+::get\+Server\+Address()}}, \mbox{\hyperlink{client_8h_source_l00070}{Client\+Params\+::get\+Server\+Port()}} и \mbox{\hyperlink{client_8h_source_l00457}{params}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00759}{run()}}.
+
+\Hypertarget{class_client_application_a53cb38bb382e5498e9411093aa164b3e}\label{class_client_application_a53cb38bb382e5498e9411093aa164b3e} 
+\index{ClientApplication@{ClientApplication}!processAuthentication@{processAuthentication}}
+\index{processAuthentication@{processAuthentication}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{processAuthentication()}{processAuthentication()}}
+{\footnotesize\ttfamily void Client\+Application\+::process\+Authentication (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Обработать аутентификацию Читает данные аутентификации из файла. 
+
+Обработать аутентификацию
+
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках чтения файла аутентификации\\
+\hline
+\end{DoxyExceptions}
+Читает данные аутентификации из файла, указанного в параметрах. Выводит информацию о логине для отладки. 
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках чтения файла аутентификации \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00675}{675}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00458}{auth\+Data}}, \mbox{\hyperlink{client_8h_source_l00088}{Client\+Params\+::get\+Auth\+File()}}, \mbox{\hyperlink{client_8h_source_l00110}{Auth\+Data\+::get\+Login()}}, \mbox{\hyperlink{client_8h_source_l00457}{params}} и \mbox{\hyperlink{client_8cpp_source_l00135}{Config\+Reader\+::read\+Auth\+Data()}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00759}{run()}}.
+
+\Hypertarget{class_client_application_a633399ac868bea6823ecf18466a741e6}\label{class_client_application_a633399ac868bea6823ecf18466a741e6} 
+\index{ClientApplication@{ClientApplication}!processDataExchange@{processDataExchange}}
+\index{processDataExchange@{processDataExchange}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{processDataExchange()}{processDataExchange()}}
+{\footnotesize\ttfamily void Client\+Application\+::process\+Data\+Exchange (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Обработать обмен данными с сервером Подключается к серверу, выполняет аутентификацию, отправляет данные и получает результаты. 
+
+Обработать обмен данными с сервером
+
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках сетевого взаимодействия или аутентификации\\
+\hline
+\end{DoxyExceptions}
+Основной метод, который управляет всей последовательностью работы с сервером\+:
+\begin{DoxyEnumerate}
+\item Чтение векторных данных из входного файла
+\item Подключение к серверу
+\item Аутентификация
+\item Отправка данных и получение результатов
+\item Закрытие соединения 
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках сетевого взаимодействия или аутентификации \\
+\hline
+\end{DoxyExceptions}
+
+\end{DoxyEnumerate}
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00692}{692}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00458}{auth\+Data}}, \mbox{\hyperlink{client_8cpp_source_l00512}{Network\+Client\+::authenticate()}}, \mbox{\hyperlink{client_8cpp_source_l00600}{Network\+Client\+::close\+Connection()}}, \mbox{\hyperlink{client_8cpp_source_l00464}{Network\+Client\+::connect\+To\+Server()}}, \mbox{\hyperlink{client_8cpp_source_l00552}{Network\+Client\+::exchange\+Data()}}, \mbox{\hyperlink{client_8h_source_l00076}{Client\+Params\+::get\+Input\+File()}}, \mbox{\hyperlink{client_8h_source_l00110}{Auth\+Data\+::get\+Login()}}, \mbox{\hyperlink{client_8h_source_l00116}{Auth\+Data\+::get\+Password()}}, \mbox{\hyperlink{client_8h_source_l00064}{Client\+Params\+::get\+Server\+Address()}}, \mbox{\hyperlink{client_8h_source_l00070}{Client\+Params\+::get\+Server\+Port()}}, \mbox{\hyperlink{client_8h_source_l00163}{Vector\+Data\+::get\+Vector()}}, \mbox{\hyperlink{client_8h_source_l00150}{Vector\+Data\+::get\+Vector\+Count()}}, \mbox{\hyperlink{client_8h_source_l00457}{params}}, \mbox{\hyperlink{client_8cpp_source_l00282}{File\+Reader\+::read\+Vectors()}}, \mbox{\hyperlink{client_8h_source_l00460}{results}} и \mbox{\hyperlink{client_8h_source_l00459}{vectors}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00759}{run()}}.
+
+\Hypertarget{class_client_application_abb369b98f6b77c6b8546339bd335265f}\label{class_client_application_abb369b98f6b77c6b8546339bd335265f} 
+\index{ClientApplication@{ClientApplication}!run@{run}}
+\index{run@{run}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{run()}{run()}}
+{\footnotesize\ttfamily int Client\+Application\+::run (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char \texorpdfstring{$\ast$}{*}}]{argv\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Запустить приложение 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em argc} & Количество аргументов командной строки \\
+\hline
+{\em argv} & Массив аргументов командной строки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+0 при успешном выполнении, 1 при ошибке
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Аргументы}
+{\em argc} & Количество аргументов командной строки \\
+\hline
+{\em argv} & Массив аргументов командной строки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+0 при успешном выполнении, 1 при ошибке
+\end{DoxyReturn}
+Основной метод, координирующий выполнение всех этапов работы приложения\+:
+\begin{DoxyEnumerate}
+\item Разбор параметров командной строки
+\item Показ справки если запрошено
+\item Инициализация
+\item Аутентификация
+\item Обмен данными с сервером
+\item Сохранение результатов
+\item Очистка ресурсов
+\item Вывод результатов
+\end{DoxyEnumerate}
+
+Все исключения перехватываются и обрабатываются с выводом сообщения об ошибке. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00759}{759}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8cpp_source_l00737}{cleanup()}}, \mbox{\hyperlink{client_8cpp_source_l00639}{Error\+Handler\+::handle\+Generic\+Error()}}, \mbox{\hyperlink{client_8cpp_source_l00660}{initialize()}}, \mbox{\hyperlink{client_8h_source_l00094}{Client\+Params\+::is\+Show\+Help()}}, \mbox{\hyperlink{client_8h_source_l00457}{params}}, \mbox{\hyperlink{client_8cpp_source_l00044}{Command\+Line\+Parser\+::parse()}}, \mbox{\hyperlink{client_8cpp_source_l00675}{process\+Authentication()}}, \mbox{\hyperlink{client_8cpp_source_l00692}{process\+Data\+Exchange()}}, \mbox{\hyperlink{client_8h_source_l00460}{results}}, \mbox{\hyperlink{client_8cpp_source_l00725}{save\+Results()}} и \mbox{\hyperlink{client_8cpp_source_l00021}{Command\+Line\+Parser\+::show\+Help()}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00797}{main()}}.
+
+\Hypertarget{class_client_application_aa45b54ecf3ae919abc91c66e7950822a}\label{class_client_application_aa45b54ecf3ae919abc91c66e7950822a} 
+\index{ClientApplication@{ClientApplication}!saveResults@{saveResults}}
+\index{saveResults@{saveResults}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{saveResults()}{saveResults()}}
+{\footnotesize\ttfamily void Client\+Application\+::save\+Results (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Сохранить результаты Записывает полученные результаты в выходной файл. 
+
+Сохранить результаты
+
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках записи файла\\
+\hline
+\end{DoxyExceptions}
+Записывает полученные результаты в выходной файл в бинарном формате. 
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках записи файла \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00725}{725}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00082}{Client\+Params\+::get\+Output\+File()}}, \mbox{\hyperlink{client_8h_source_l00457}{params}}, \mbox{\hyperlink{client_8h_source_l00460}{results}} и \mbox{\hyperlink{client_8cpp_source_l00361}{Result\+Writer\+::write\+Results()}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00759}{run()}}.
+
+
+
+\doxysubsection{Данные класса}
+\Hypertarget{class_client_application_a74b84e40be2c011fc119daebad0fa4f4}\label{class_client_application_a74b84e40be2c011fc119daebad0fa4f4} 
+\index{ClientApplication@{ClientApplication}!authData@{authData}}
+\index{authData@{authData}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{authData}{authData}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_auth_data}{Auth\+Data}} Client\+Application\+::auth\+Data\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Данные аутентификации 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00458}{458}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00675}{process\+Authentication()}} и \mbox{\hyperlink{client_8cpp_source_l00692}{process\+Data\+Exchange()}}.
+
+\Hypertarget{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f}\label{class_client_application_a46513ed426e25901f7d7f6b9c66ed54f} 
+\index{ClientApplication@{ClientApplication}!params@{params}}
+\index{params@{params}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{params}{params}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_client_params}{Client\+Params}} Client\+Application\+::params\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Параметры приложения 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00457}{457}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00660}{initialize()}}, \mbox{\hyperlink{client_8cpp_source_l00675}{process\+Authentication()}}, \mbox{\hyperlink{client_8cpp_source_l00692}{process\+Data\+Exchange()}}, \mbox{\hyperlink{client_8cpp_source_l00759}{run()}} и \mbox{\hyperlink{client_8cpp_source_l00725}{save\+Results()}}.
+
+\Hypertarget{class_client_application_a2762b48d700c098eeaceaafdbdd8686d}\label{class_client_application_a2762b48d700c098eeaceaafdbdd8686d} 
+\index{ClientApplication@{ClientApplication}!results@{results}}
+\index{results@{results}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{results}{results}}
+{\footnotesize\ttfamily vector$<$int64\+\_\+t$>$ Client\+Application\+::results\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Результаты вычислений 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00460}{460}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00692}{process\+Data\+Exchange()}}, \mbox{\hyperlink{client_8cpp_source_l00759}{run()}} и \mbox{\hyperlink{client_8cpp_source_l00725}{save\+Results()}}.
+
+\Hypertarget{class_client_application_a226d78be67ad711e1598b6a32d70e3f3}\label{class_client_application_a226d78be67ad711e1598b6a32d70e3f3} 
+\index{ClientApplication@{ClientApplication}!vectors@{vectors}}
+\index{vectors@{vectors}!ClientApplication@{ClientApplication}}
+\doxysubsubsection{\texorpdfstring{vectors}{vectors}}
+{\footnotesize\ttfamily \mbox{\hyperlink{struct_vector_data}{Vector\+Data}} Client\+Application\+::vectors\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Входные векторные данные 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00459}{459}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00692}{process\+Data\+Exchange()}}.
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{client_8h}{client.\+h}}\item 
+\mbox{\hyperlink{client_8cpp}{client.\+cpp}}\end{DoxyCompactItemize}

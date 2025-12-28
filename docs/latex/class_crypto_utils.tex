@@ -1,0 +1,186 @@
+\doxysection{Класс Crypto\+Utils}
+\hypertarget{class_crypto_utils}{}\label{class_crypto_utils}\index{CryptoUtils@{CryptoUtils}}
+
+
+Класс для криптографических операций  
+
+
+
+
+{\ttfamily \#include $<$client.\+h$>$}
+
+\doxysubsubsection*{Открытые статические члены}
+\begin{DoxyCompactItemize}
+\item 
+static string \mbox{\hyperlink{class_crypto_utils_af34b8d309dc2b31d6b8a67c01f700d46}{generate\+Salt}} ()
+\begin{DoxyCompactList}\small\item\em Сгенерировать случайную соль \end{DoxyCompactList}\item 
+static string \mbox{\hyperlink{class_crypto_utils_a3ceea00fb66028a0fcc190cad2e1be8d}{compute\+SHA224}} (const string \&salt\+Hex, const string \&password)
+\begin{DoxyCompactList}\small\item\em Вычислить хэш SHA-\/224 от конкатенации соли и пароля \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые статические члены}
+\begin{DoxyCompactItemize}
+\item 
+static string \mbox{\hyperlink{class_crypto_utils_a752ae732fdc4ac552fe21d0819737240}{ensure\+Hex\+Length}} (const string \&hex, size\+\_\+t length)
+\begin{DoxyCompactList}\small\item\em Обеспечить определенную длину шестнадцатеричной строки \end{DoxyCompactList}\item 
+static string \mbox{\hyperlink{class_crypto_utils_a3dd0eacd9713e7fc64522a337a9ec18b}{to\+Upper\+Case}} (const string \&str)
+\begin{DoxyCompactList}\small\item\em Преобразовать строку в верхний регистр \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс для криптографических операций 
+
+Выполняет криптографические операции, включая генерацию соли и вычисление хэша SHA-\/224. Используется для аутентификации на сервере. 
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00223}{223}}
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{class_crypto_utils_a3ceea00fb66028a0fcc190cad2e1be8d}\label{class_crypto_utils_a3ceea00fb66028a0fcc190cad2e1be8d} 
+\index{CryptoUtils@{CryptoUtils}!computeSHA224@{computeSHA224}}
+\index{computeSHA224@{computeSHA224}!CryptoUtils@{CryptoUtils}}
+\doxysubsubsection{\texorpdfstring{computeSHA224()}{computeSHA224()}}
+{\footnotesize\ttfamily string Crypto\+Utils\+::compute\+SHA224 (\begin{DoxyParamCaption}\item[{const string \&}]{salt\+Hex,  }\item[{const string \&}]{password }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Вычислить хэш SHA-\/224 от конкатенации соли и пароля 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em salt\+Hex} & Соль в шестнадцатеричном формате \\
+\hline
+{\em password} & Пароль пользователя \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Хэш SHA-\/224 в шестнадцатеричном формате (верхний регистр)
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Аргументы}
+{\em salt\+Hex} & Соль в шестнадцатеричном формате \\
+\hline
+{\em password} & Пароль пользователя \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Хэш SHA-\/224 в шестнадцатеричном формате (верхний регистр)
+\end{DoxyReturn}
+Конкатенирует соль и пароль, вычисляет SHA-\/224 хэш от результата, затем кодирует хэш в шестнадцатеричный формат. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00226}{226}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8cpp_source_l00169}{to\+Upper\+Case()}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00512}{Network\+Client\+::authenticate()}}.
+
+\Hypertarget{class_crypto_utils_a752ae732fdc4ac552fe21d0819737240}\label{class_crypto_utils_a752ae732fdc4ac552fe21d0819737240} 
+\index{CryptoUtils@{CryptoUtils}!ensureHexLength@{ensureHexLength}}
+\index{ensureHexLength@{ensureHexLength}!CryptoUtils@{CryptoUtils}}
+\doxysubsubsection{\texorpdfstring{ensureHexLength()}{ensureHexLength()}}
+{\footnotesize\ttfamily string Crypto\+Utils\+::ensure\+Hex\+Length (\begin{DoxyParamCaption}\item[{const string \&}]{hex,  }\item[{size\+\_\+t}]{length }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Обеспечить определенную длину шестнадцатеричной строки 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em hex} & Исходная шестнадцатеричная строка \\
+\hline
+{\em length} & Требуемая длина \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Шестнадцатеричная строка заданной длины (с добавлением нулей слева или обрезкой)
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Аргументы}
+{\em hex} & Исходная шестнадцатеричная строка \\
+\hline
+{\em length} & Требуемая длина \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Шестнадцатеричная строка заданной длины (с добавлением нулей слева или обрезкой)
+\end{DoxyReturn}
+Если строка короче требуемой длины, добавляет нули слева. Если строка длиннее, обрезает до требуемой длины. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00184}{184}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00202}{generate\+Salt()}}.
+
+\Hypertarget{class_crypto_utils_af34b8d309dc2b31d6b8a67c01f700d46}\label{class_crypto_utils_af34b8d309dc2b31d6b8a67c01f700d46} 
+\index{CryptoUtils@{CryptoUtils}!generateSalt@{generateSalt}}
+\index{generateSalt@{generateSalt}!CryptoUtils@{CryptoUtils}}
+\doxysubsubsection{\texorpdfstring{generateSalt()}{generateSalt()}}
+{\footnotesize\ttfamily string Crypto\+Utils\+::generate\+Salt (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Сгенерировать случайную соль 
+
+\begin{DoxyReturn}{Возвращает}
+Соль в шестнадцатеричном формате (16 символов в верхнем регистре)
+
+Соль в шестнадцатеричном формате (16 символов в верхнем регистре)
+\end{DoxyReturn}
+Использует криптографически безопасный генератор случайных чисел (Auto\+Seeded\+Random\+Pool) для генерации 64-\/битной соли, затем кодирует ее в шестнадцатеричный формат. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00202}{202}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8cpp_source_l00184}{ensure\+Hex\+Length()}}, \mbox{\hyperlink{client_8h_source_l00043}{SALT\+\_\+\+BITS}}, \mbox{\hyperlink{client_8h_source_l00044}{SALT\+\_\+\+HEX\+\_\+\+LEN}} и \mbox{\hyperlink{client_8cpp_source_l00169}{to\+Upper\+Case()}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00512}{Network\+Client\+::authenticate()}}.
+
+\Hypertarget{class_crypto_utils_a3dd0eacd9713e7fc64522a337a9ec18b}\label{class_crypto_utils_a3dd0eacd9713e7fc64522a337a9ec18b} 
+\index{CryptoUtils@{CryptoUtils}!toUpperCase@{toUpperCase}}
+\index{toUpperCase@{toUpperCase}!CryptoUtils@{CryptoUtils}}
+\doxysubsubsection{\texorpdfstring{toUpperCase()}{toUpperCase()}}
+{\footnotesize\ttfamily string Crypto\+Utils\+::to\+Upper\+Case (\begin{DoxyParamCaption}\item[{const string \&}]{str }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Преобразовать строку в верхний регистр 
+
+Реализация класса \doxylink{class_crypto_utils}{Crypto\+Utils}.
+
+
+\begin{DoxyParams}{Аргументы}
+{\em str} & Исходная строка \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строка в верхнем регистре
+\end{DoxyReturn}
+Преобразовать строку в верхний регистр 
+\begin{DoxyParams}{Аргументы}
+{\em str} & Исходная строка \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Строка в верхнем регистре
+\end{DoxyReturn}
+Использует std\+::transform и \+::toupper для преобразования каждого символа. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00169}{169}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00226}{compute\+SHA224()}} и \mbox{\hyperlink{client_8cpp_source_l00202}{generate\+Salt()}}.
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{client_8h}{client.\+h}}\item 
+\mbox{\hyperlink{client_8cpp}{client.\+cpp}}\end{DoxyCompactItemize}

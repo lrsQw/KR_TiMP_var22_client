@@ -1,0 +1,168 @@
+\doxysection{Структура Vector\+Data}
+\hypertarget{struct_vector_data}{}\label{struct_vector_data}\index{VectorData@{VectorData}}
+
+
+Структура для хранения векторных данных  
+
+
+
+
+{\ttfamily \#include $<$client.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+vector$<$ vector$<$ int64\+\_\+t $>$ $>$ \mbox{\hyperlink{struct_vector_data_abba2e49e271f6542d6f20e620d9688ae}{get\+Vectors}} () const
+\begin{DoxyCompactList}\small\item\em Получить все векторы \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{struct_vector_data_a0a0df296f2826beb961bf43201e50085}{get\+Vector\+Count}} () const
+\begin{DoxyCompactList}\small\item\em Получить количество векторов \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{struct_vector_data_a626baaff19f10124d25d186cb341005f}{add\+Vector}} (const vector$<$ int64\+\_\+t $>$ \&vec)
+\begin{DoxyCompactList}\small\item\em Добавить вектор в коллекцию \end{DoxyCompactList}\item 
+vector$<$ int64\+\_\+t $>$ \mbox{\hyperlink{struct_vector_data_a090941ac09297d634171de854f0a67f3}{get\+Vector}} (size\+\_\+t index) const
+\begin{DoxyCompactList}\small\item\em Получить вектор по индексу \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые атрибуты}
+\begin{DoxyCompactItemize}
+\item 
+vector$<$ vector$<$ int64\+\_\+t $>$ $>$ \mbox{\hyperlink{struct_vector_data_acab1100336fe771555a478045ebfd769}{vectors}}
+\begin{DoxyCompactList}\small\item\em Коллекция векторов \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Структура для хранения векторных данных 
+
+Содержит коллекцию векторов, каждый из которых представляет собой массив 64-\/битных целых чисел. Используется для хранения входных данных и передачи их на сервер. 
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00137}{137}}
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{struct_vector_data_a626baaff19f10124d25d186cb341005f}\label{struct_vector_data_a626baaff19f10124d25d186cb341005f} 
+\index{VectorData@{VectorData}!addVector@{addVector}}
+\index{addVector@{addVector}!VectorData@{VectorData}}
+\doxysubsubsection{\texorpdfstring{addVector()}{addVector()}}
+{\footnotesize\ttfamily void Vector\+Data\+::add\+Vector (\begin{DoxyParamCaption}\item[{const vector$<$ int64\+\_\+t $>$ \&}]{vec }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Добавить вектор в коллекцию 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em vec} & Вектор для добавления \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00156}{156}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00138}{vectors}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00282}{File\+Reader\+::read\+Vectors()}}.
+
+\Hypertarget{struct_vector_data_a090941ac09297d634171de854f0a67f3}\label{struct_vector_data_a090941ac09297d634171de854f0a67f3} 
+\index{VectorData@{VectorData}!getVector@{getVector}}
+\index{getVector@{getVector}!VectorData@{VectorData}}
+\doxysubsubsection{\texorpdfstring{getVector()}{getVector()}}
+{\footnotesize\ttfamily vector$<$ int64\+\_\+t $>$ Vector\+Data\+::get\+Vector (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{index }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Получить вектор по индексу 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em index} & Индекс вектора (начиная с 0) \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Вектор по указанному индексу или пустой вектор если индекс невалиден 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00163}{163}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00138}{vectors}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00552}{Network\+Client\+::exchange\+Data()}} и \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}}.
+
+\Hypertarget{struct_vector_data_a0a0df296f2826beb961bf43201e50085}\label{struct_vector_data_a0a0df296f2826beb961bf43201e50085} 
+\index{VectorData@{VectorData}!getVectorCount@{getVectorCount}}
+\index{getVectorCount@{getVectorCount}!VectorData@{VectorData}}
+\doxysubsubsection{\texorpdfstring{getVectorCount()}{getVectorCount()}}
+{\footnotesize\ttfamily size\+\_\+t Vector\+Data\+::get\+Vector\+Count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Получить количество векторов 
+
+\begin{DoxyReturn}{Возвращает}
+Количество векторов в коллекции 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00150}{150}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00138}{vectors}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00552}{Network\+Client\+::exchange\+Data()}} и \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}}.
+
+\Hypertarget{struct_vector_data_abba2e49e271f6542d6f20e620d9688ae}\label{struct_vector_data_abba2e49e271f6542d6f20e620d9688ae} 
+\index{VectorData@{VectorData}!getVectors@{getVectors}}
+\index{getVectors@{getVectors}!VectorData@{VectorData}}
+\doxysubsubsection{\texorpdfstring{getVectors()}{getVectors()}}
+{\footnotesize\ttfamily vector$<$ vector$<$ int64\+\_\+t $>$ $>$ Vector\+Data\+::get\+Vectors (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Получить все векторы 
+
+\begin{DoxyReturn}{Возвращает}
+Коллекция векторов 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00144}{144}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00138}{vectors}}.
+
+
+
+\doxysubsection{Данные класса}
+\Hypertarget{struct_vector_data_acab1100336fe771555a478045ebfd769}\label{struct_vector_data_acab1100336fe771555a478045ebfd769} 
+\index{VectorData@{VectorData}!vectors@{vectors}}
+\index{vectors@{vectors}!VectorData@{VectorData}}
+\doxysubsubsection{\texorpdfstring{vectors}{vectors}}
+{\footnotesize\ttfamily vector$<$vector$<$int64\+\_\+t$>$ $>$ Vector\+Data\+::vectors}
+
+
+
+Коллекция векторов 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00138}{138}}
+
+
+
+Используется в \mbox{\hyperlink{client_8h_source_l00156}{add\+Vector()}}, \mbox{\hyperlink{client_8h_source_l00163}{get\+Vector()}}, \mbox{\hyperlink{client_8h_source_l00150}{get\+Vector\+Count()}} и \mbox{\hyperlink{client_8h_source_l00144}{get\+Vectors()}}.
+
+
+
+Объявления и описания членов структуры находятся в файле\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{client_8h}{client.\+h}}\end{DoxyCompactItemize}

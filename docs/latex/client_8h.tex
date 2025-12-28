@@ -1,0 +1,177 @@
+\doxysection{Файл client.\+h}
+\hypertarget{client_8h}{}\label{client_8h}\index{client.h@{client.h}}
+
+
+Заголовочный файл для модуля клиента сетевого приложения векторных вычислений  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$cstring$>$}\newline
+{\ttfamily \#include $<$cstdlib$>$}\newline
+{\ttfamily \#include $<$cstdint$>$}\newline
+{\ttfamily \#include $<$stdexcept$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$getopt.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$sys/socket.\+h$>$}\newline
+{\ttfamily \#include $<$netinet/in.\+h$>$}\newline
+{\ttfamily \#include $<$arpa/inet.\+h$>$}\newline
+{\ttfamily \#include $<$netdb.\+h$>$}\newline
+{\ttfamily \#include $<$endian.\+h$>$}\newline
+{\ttfamily \#include $<$memory$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$limits$>$}\newline
+{\ttfamily \#include $<$cryptopp/hex.\+h$>$}\newline
+{\ttfamily \#include $<$cryptopp/sha.\+h$>$}\newline
+{\ttfamily \#include $<$cryptopp/osrng.\+h$>$}\newline
+Граф включаемых заголовочных файлов для client.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{client_8h__incl}
+\end{center}
+\end{figure}
+Граф файлов, в которые включается этот файл\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=144pt]{client_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_client_params}{Client\+Params}}
+\begin{DoxyCompactList}\small\item\em Структура для хранения параметров командной строки \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{struct_auth_data}{Auth\+Data}}
+\begin{DoxyCompactList}\small\item\em Структура для хранения данных аутентификации \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{struct_vector_data}{Vector\+Data}}
+\begin{DoxyCompactList}\small\item\em Структура для хранения векторных данных \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{class_command_line_parser}{Command\+Line\+Parser}}
+\begin{DoxyCompactList}\small\item\em Класс для разбора командной строки \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{class_config_reader}{Config\+Reader}}
+\begin{DoxyCompactList}\small\item\em Класс для чтения конфигурационных файлов \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{class_crypto_utils}{Crypto\+Utils}}
+\begin{DoxyCompactList}\small\item\em Класс для криптографических операций \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{class_file_reader}{File\+Reader}}
+\begin{DoxyCompactList}\small\item\em Класс для работы с файлами данных \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{class_result_writer}{Result\+Writer}}
+\begin{DoxyCompactList}\small\item\em Класс для записи результатов \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{class_network_client}{Network\+Client}}
+\begin{DoxyCompactList}\small\item\em Класс для сетевого взаимодействия \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{class_error_handler}{Error\+Handler}}
+\begin{DoxyCompactList}\small\item\em Класс для обработки ошибок \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{class_client_application}{Client\+Application}}
+\begin{DoxyCompactList}\small\item\em Главный класс приложения \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Переменные}
+\begin{DoxyCompactItemize}
+\item 
+const int \mbox{\hyperlink{client_8h_a610f3f15565288af94817eb21fea9d13}{DEFAULT\+\_\+\+PORT}} = 33333
+\begin{DoxyCompactList}\small\item\em Константы, используемые в приложении \end{DoxyCompactList}\item 
+const string \mbox{\hyperlink{client_8h_a740dcd061400c5e9b68a76d6e22cab91}{DEFAULT\+\_\+\+AUTH\+\_\+\+FILE}} = "{}.config/vclient.\+conf"{}
+\begin{DoxyCompactList}\small\item\em Файл аутентификации по умолчанию \end{DoxyCompactList}\item 
+const size\+\_\+t \mbox{\hyperlink{client_8h_a6dd9f57b7232f55ac75ba2307d4ba7a0}{SALT\+\_\+\+BITS}} = 64
+\begin{DoxyCompactList}\small\item\em Размер соли в битах \end{DoxyCompactList}\item 
+const size\+\_\+t \mbox{\hyperlink{client_8h_ad7ba6d98281306e41e8126b2cd16d2bd}{SALT\+\_\+\+HEX\+\_\+\+LEN}} = 16
+\begin{DoxyCompactList}\small\item\em Длина шестнадцатеричного представления соли \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Заголовочный файл для модуля клиента сетевого приложения векторных вычислений 
+
+\begin{DoxyAuthor}{Автор}
+Киреев Д.\+В. 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Версия}
+1.\+0 
+\end{DoxyVersion}
+\begin{DoxyDate}{Дата}
+22.\+12.\+2025 
+\end{DoxyDate}
+\begin{DoxyCopyright}{Авторство}
+ИБСТ ПГУ 
+\end{DoxyCopyright}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}}
+
+
+
+\doxysubsection{Переменные}
+\Hypertarget{client_8h_a740dcd061400c5e9b68a76d6e22cab91}\label{client_8h_a740dcd061400c5e9b68a76d6e22cab91} 
+\index{client.h@{client.h}!DEFAULT\_AUTH\_FILE@{DEFAULT\_AUTH\_FILE}}
+\index{DEFAULT\_AUTH\_FILE@{DEFAULT\_AUTH\_FILE}!client.h@{client.h}}
+\doxysubsubsection{\texorpdfstring{DEFAULT\_AUTH\_FILE}{DEFAULT\_AUTH\_FILE}}
+{\footnotesize\ttfamily const string DEFAULT\+\_\+\+AUTH\+\_\+\+FILE = "{}.config/vclient.\+conf"{}}
+
+
+
+Файл аутентификации по умолчанию 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00042}{42}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00021}{Command\+Line\+Parser\+::show\+Help()}}.
+
+\Hypertarget{client_8h_a610f3f15565288af94817eb21fea9d13}\label{client_8h_a610f3f15565288af94817eb21fea9d13} 
+\index{client.h@{client.h}!DEFAULT\_PORT@{DEFAULT\_PORT}}
+\index{DEFAULT\_PORT@{DEFAULT\_PORT}!client.h@{client.h}}
+\doxysubsubsection{\texorpdfstring{DEFAULT\_PORT}{DEFAULT\_PORT}}
+{\footnotesize\ttfamily const int DEFAULT\+\_\+\+PORT = 33333}
+
+
+
+Константы, используемые в приложении 
+
+Порт сервера по умолчанию 
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00041}{41}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00021}{Command\+Line\+Parser\+::show\+Help()}}.
+
+\Hypertarget{client_8h_a6dd9f57b7232f55ac75ba2307d4ba7a0}\label{client_8h_a6dd9f57b7232f55ac75ba2307d4ba7a0} 
+\index{client.h@{client.h}!SALT\_BITS@{SALT\_BITS}}
+\index{SALT\_BITS@{SALT\_BITS}!client.h@{client.h}}
+\doxysubsubsection{\texorpdfstring{SALT\_BITS}{SALT\_BITS}}
+{\footnotesize\ttfamily const size\+\_\+t SALT\+\_\+\+BITS = 64}
+
+
+
+Размер соли в битах 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00043}{43}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00202}{Crypto\+Utils\+::generate\+Salt()}}.
+
+\Hypertarget{client_8h_ad7ba6d98281306e41e8126b2cd16d2bd}\label{client_8h_ad7ba6d98281306e41e8126b2cd16d2bd} 
+\index{client.h@{client.h}!SALT\_HEX\_LEN@{SALT\_HEX\_LEN}}
+\index{SALT\_HEX\_LEN@{SALT\_HEX\_LEN}!client.h@{client.h}}
+\doxysubsubsection{\texorpdfstring{SALT\_HEX\_LEN}{SALT\_HEX\_LEN}}
+{\footnotesize\ttfamily const size\+\_\+t SALT\+\_\+\+HEX\+\_\+\+LEN = 16}
+
+
+
+Длина шестнадцатеричного представления соли 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00044}{44}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00202}{Crypto\+Utils\+::generate\+Salt()}}.
+

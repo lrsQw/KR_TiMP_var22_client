@@ -1,0 +1,319 @@
+\doxysection{Структура Client\+Params}
+\hypertarget{struct_client_params}{}\label{struct_client_params}\index{ClientParams@{ClientParams}}
+
+
+Структура для хранения параметров командной строки  
+
+
+
+
+{\ttfamily \#include $<$client.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{struct_client_params_a4e26e631daf2e7a57cc044ff3bf8bb00}{get\+Server\+Address}} () const
+\begin{DoxyCompactList}\small\item\em Получить адрес сервера \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{struct_client_params_aa3a4993c1b0b77f35e9a8b6aae5cd44a}{get\+Server\+Port}} () const
+\begin{DoxyCompactList}\small\item\em Получить порт сервера \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{struct_client_params_a7d834403f0a5e6249e88382d976709f5}{get\+Input\+File}} () const
+\begin{DoxyCompactList}\small\item\em Получить имя входного файла \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{struct_client_params_aa6bce0dce19324598d4b08be945edc4c}{get\+Output\+File}} () const
+\begin{DoxyCompactList}\small\item\em Получить имя выходного файла \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{struct_client_params_a4251ffa0dc5495aa72d4420f0f2bd925}{get\+Auth\+File}} () const
+\begin{DoxyCompactList}\small\item\em Получить имя файла аутентификации \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{struct_client_params_aa3b9e7f5f86449ff920fa349d938f768}{is\+Show\+Help}} () const
+\begin{DoxyCompactList}\small\item\em Проверить, нужно ли отображать справку \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые атрибуты}
+\begin{DoxyCompactItemize}
+\item 
+string \mbox{\hyperlink{struct_client_params_a65466ccb83414f52a8634f1f76a8d157}{server\+Address}}
+\begin{DoxyCompactList}\small\item\em Адрес сервера для подключения \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{struct_client_params_a3cc31a62efc4616804064d29993638fa}{server\+Port}} = \mbox{\hyperlink{client_8h_a610f3f15565288af94817eb21fea9d13}{DEFAULT\+\_\+\+PORT}}
+\begin{DoxyCompactList}\small\item\em Порт сервера (по умолчанию 33333) \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{struct_client_params_af2dd3cf9986a1308d8c759685960672e}{input\+File}}
+\begin{DoxyCompactList}\small\item\em Входной файл с векторами \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{struct_client_params_aac6c51ec4058c660b54916d6cb2a697e}{output\+File}}
+\begin{DoxyCompactList}\small\item\em Выходной файл для результатов \end{DoxyCompactList}\item 
+string \mbox{\hyperlink{struct_client_params_a66718871ae06fdcc603e7292a213c824}{auth\+File}} = \mbox{\hyperlink{client_8h_a740dcd061400c5e9b68a76d6e22cab91}{DEFAULT\+\_\+\+AUTH\+\_\+\+FILE}}
+\begin{DoxyCompactList}\small\item\em Файл с данными аутентификации \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{struct_client_params_aff610a6391da93b5c1c57a0ecfd7f428}{show\+Help}} = false
+\begin{DoxyCompactList}\small\item\em Флаг отображения справки \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Структура для хранения параметров командной строки 
+
+Содержит все параметры, которые могут быть переданы приложению через командную строку. Используется для конфигурации поведения клиента. 
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00052}{52}}
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{struct_client_params_a4251ffa0dc5495aa72d4420f0f2bd925}\label{struct_client_params_a4251ffa0dc5495aa72d4420f0f2bd925} 
+\index{ClientParams@{ClientParams}!getAuthFile@{getAuthFile}}
+\index{getAuthFile@{getAuthFile}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{getAuthFile()}{getAuthFile()}}
+{\footnotesize\ttfamily string Client\+Params\+::get\+Auth\+File (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Получить имя файла аутентификации 
+
+\begin{DoxyReturn}{Возвращает}
+Имя файла аутентификации 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00088}{88}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00057}{auth\+File}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00660}{Client\+Application\+::initialize()}} и \mbox{\hyperlink{client_8cpp_source_l00675}{Client\+Application\+::process\+Authentication()}}.
+
+\Hypertarget{struct_client_params_a7d834403f0a5e6249e88382d976709f5}\label{struct_client_params_a7d834403f0a5e6249e88382d976709f5} 
+\index{ClientParams@{ClientParams}!getInputFile@{getInputFile}}
+\index{getInputFile@{getInputFile}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{getInputFile()}{getInputFile()}}
+{\footnotesize\ttfamily string Client\+Params\+::get\+Input\+File (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Получить имя входного файла 
+
+\begin{DoxyReturn}{Возвращает}
+Имя входного файла 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00076}{76}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00055}{input\+File}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00660}{Client\+Application\+::initialize()}} и \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}}.
+
+\Hypertarget{struct_client_params_aa6bce0dce19324598d4b08be945edc4c}\label{struct_client_params_aa6bce0dce19324598d4b08be945edc4c} 
+\index{ClientParams@{ClientParams}!getOutputFile@{getOutputFile}}
+\index{getOutputFile@{getOutputFile}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{getOutputFile()}{getOutputFile()}}
+{\footnotesize\ttfamily string Client\+Params\+::get\+Output\+File (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Получить имя выходного файла 
+
+\begin{DoxyReturn}{Возвращает}
+Имя выходного файла 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00082}{82}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00056}{output\+File}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00660}{Client\+Application\+::initialize()}} и \mbox{\hyperlink{client_8cpp_source_l00725}{Client\+Application\+::save\+Results()}}.
+
+\Hypertarget{struct_client_params_a4e26e631daf2e7a57cc044ff3bf8bb00}\label{struct_client_params_a4e26e631daf2e7a57cc044ff3bf8bb00} 
+\index{ClientParams@{ClientParams}!getServerAddress@{getServerAddress}}
+\index{getServerAddress@{getServerAddress}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{getServerAddress()}{getServerAddress()}}
+{\footnotesize\ttfamily string Client\+Params\+::get\+Server\+Address (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Получить адрес сервера 
+
+\begin{DoxyReturn}{Возвращает}
+Адрес сервера в виде строки 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00064}{64}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00053}{server\+Address}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00660}{Client\+Application\+::initialize()}} и \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}}.
+
+\Hypertarget{struct_client_params_aa3a4993c1b0b77f35e9a8b6aae5cd44a}\label{struct_client_params_aa3a4993c1b0b77f35e9a8b6aae5cd44a} 
+\index{ClientParams@{ClientParams}!getServerPort@{getServerPort}}
+\index{getServerPort@{getServerPort}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{getServerPort()}{getServerPort()}}
+{\footnotesize\ttfamily int Client\+Params\+::get\+Server\+Port (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Получить порт сервера 
+
+\begin{DoxyReturn}{Возвращает}
+Номер порта 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00070}{70}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00054}{server\+Port}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00660}{Client\+Application\+::initialize()}} и \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}}.
+
+\Hypertarget{struct_client_params_aa3b9e7f5f86449ff920fa349d938f768}\label{struct_client_params_aa3b9e7f5f86449ff920fa349d938f768} 
+\index{ClientParams@{ClientParams}!isShowHelp@{isShowHelp}}
+\index{isShowHelp@{isShowHelp}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{isShowHelp()}{isShowHelp()}}
+{\footnotesize\ttfamily bool Client\+Params\+::is\+Show\+Help (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Проверить, нужно ли отображать справку 
+
+\begin{DoxyReturn}{Возвращает}
+true если нужно отобразить справку, false в противном случае 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00094}{94}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00058}{show\+Help}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00759}{Client\+Application\+::run()}}.
+
+
+
+\doxysubsection{Данные класса}
+\Hypertarget{struct_client_params_a66718871ae06fdcc603e7292a213c824}\label{struct_client_params_a66718871ae06fdcc603e7292a213c824} 
+\index{ClientParams@{ClientParams}!authFile@{authFile}}
+\index{authFile@{authFile}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{authFile}{authFile}}
+{\footnotesize\ttfamily string Client\+Params\+::auth\+File = \mbox{\hyperlink{client_8h_a740dcd061400c5e9b68a76d6e22cab91}{DEFAULT\+\_\+\+AUTH\+\_\+\+FILE}}}
+
+
+
+Файл с данными аутентификации 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00057}{57}}
+
+
+
+Используется в \mbox{\hyperlink{client_8h_source_l00088}{get\+Auth\+File()}} и \mbox{\hyperlink{client_8cpp_source_l00044}{Command\+Line\+Parser\+::parse()}}.
+
+\Hypertarget{struct_client_params_af2dd3cf9986a1308d8c759685960672e}\label{struct_client_params_af2dd3cf9986a1308d8c759685960672e} 
+\index{ClientParams@{ClientParams}!inputFile@{inputFile}}
+\index{inputFile@{inputFile}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{inputFile}{inputFile}}
+{\footnotesize\ttfamily string Client\+Params\+::input\+File}
+
+
+
+Входной файл с векторами 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00055}{55}}
+
+
+
+Используется в \mbox{\hyperlink{client_8h_source_l00076}{get\+Input\+File()}} и \mbox{\hyperlink{client_8cpp_source_l00044}{Command\+Line\+Parser\+::parse()}}.
+
+\Hypertarget{struct_client_params_aac6c51ec4058c660b54916d6cb2a697e}\label{struct_client_params_aac6c51ec4058c660b54916d6cb2a697e} 
+\index{ClientParams@{ClientParams}!outputFile@{outputFile}}
+\index{outputFile@{outputFile}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{outputFile}{outputFile}}
+{\footnotesize\ttfamily string Client\+Params\+::output\+File}
+
+
+
+Выходной файл для результатов 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00056}{56}}
+
+
+
+Используется в \mbox{\hyperlink{client_8h_source_l00082}{get\+Output\+File()}} и \mbox{\hyperlink{client_8cpp_source_l00044}{Command\+Line\+Parser\+::parse()}}.
+
+\Hypertarget{struct_client_params_a65466ccb83414f52a8634f1f76a8d157}\label{struct_client_params_a65466ccb83414f52a8634f1f76a8d157} 
+\index{ClientParams@{ClientParams}!serverAddress@{serverAddress}}
+\index{serverAddress@{serverAddress}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{serverAddress}{serverAddress}}
+{\footnotesize\ttfamily string Client\+Params\+::server\+Address}
+
+
+
+Адрес сервера для подключения 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00053}{53}}
+
+
+
+Используется в \mbox{\hyperlink{client_8h_source_l00064}{get\+Server\+Address()}} и \mbox{\hyperlink{client_8cpp_source_l00044}{Command\+Line\+Parser\+::parse()}}.
+
+\Hypertarget{struct_client_params_a3cc31a62efc4616804064d29993638fa}\label{struct_client_params_a3cc31a62efc4616804064d29993638fa} 
+\index{ClientParams@{ClientParams}!serverPort@{serverPort}}
+\index{serverPort@{serverPort}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{serverPort}{serverPort}}
+{\footnotesize\ttfamily int Client\+Params\+::server\+Port = \mbox{\hyperlink{client_8h_a610f3f15565288af94817eb21fea9d13}{DEFAULT\+\_\+\+PORT}}}
+
+
+
+Порт сервера (по умолчанию 33333) 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00054}{54}}
+
+
+
+Используется в \mbox{\hyperlink{client_8h_source_l00070}{get\+Server\+Port()}} и \mbox{\hyperlink{client_8cpp_source_l00044}{Command\+Line\+Parser\+::parse()}}.
+
+\Hypertarget{struct_client_params_aff610a6391da93b5c1c57a0ecfd7f428}\label{struct_client_params_aff610a6391da93b5c1c57a0ecfd7f428} 
+\index{ClientParams@{ClientParams}!showHelp@{showHelp}}
+\index{showHelp@{showHelp}!ClientParams@{ClientParams}}
+\doxysubsubsection{\texorpdfstring{showHelp}{showHelp}}
+{\footnotesize\ttfamily bool Client\+Params\+::show\+Help = false}
+
+
+
+Флаг отображения справки 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00058}{58}}
+
+
+
+Используется в \mbox{\hyperlink{client_8h_source_l00094}{is\+Show\+Help()}} и \mbox{\hyperlink{client_8cpp_source_l00044}{Command\+Line\+Parser\+::parse()}}.
+
+
+
+Объявления и описания членов структуры находятся в файле\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{client_8h}{client.\+h}}\end{DoxyCompactItemize}

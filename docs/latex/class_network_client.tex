@@ -1,0 +1,478 @@
+\doxysection{Класс Network\+Client}
+\hypertarget{class_network_client}{}\label{class_network_client}\index{NetworkClient@{NetworkClient}}
+
+
+Класс для сетевого взаимодействия  
+
+
+
+
+{\ttfamily \#include $<$client.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_network_client_ac3e6334ffae912c14087fb58072c03d1}{Network\+Client}} ()
+\begin{DoxyCompactList}\small\item\em Конструктор по умолчанию Инициализирует дескриптор сокета и устанавливает таймаут. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_network_client_ab82fb597494c89b4a7ba9fd0d4b659c4}{\texorpdfstring{$\sim$}{\string~}\+Network\+Client}} ()
+\begin{DoxyCompactList}\small\item\em Деструктор Закрывает сокет если он был открыт. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_network_client_a8c7aaa25893d526c2874abecf5228154}{connect\+To\+Server}} (const string \&address, int port)
+\begin{DoxyCompactList}\small\item\em Подключиться к серверу \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_network_client_ad20d3f6b798f243b45c319e6f0edd6e5}{authenticate}} (int \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}, const string \&login, const string \&password)
+\begin{DoxyCompactList}\small\item\em Выполнить аутентификацию на сервере \end{DoxyCompactList}\item 
+vector$<$ int64\+\_\+t $>$ \mbox{\hyperlink{class_network_client_a05f153d1ee4d3698193aa3ea756ad136}{exchange\+Data}} (int \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}, const \mbox{\hyperlink{struct_vector_data}{Vector\+Data}} \&vectors)
+\begin{DoxyCompactList}\small\item\em Обмен данными с сервером \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_network_client_a1c4850d6719e32118d9123851fdb59d2}{close\+Connection}} (int \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}})
+\begin{DoxyCompactList}\small\item\em Закрыть соединение \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые члены}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad}{send\+Little\+Endian}} (uint32\+\_\+t value, int \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}})
+\begin{DoxyCompactList}\small\item\em Отправить 32-\/битное значение в формате little-\/endian. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_network_client_a6b3d3230db60e8eda4811cd8df3d55bc}{send\+Little\+Endian}} (int64\+\_\+t value, int \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}})
+\begin{DoxyCompactList}\small\item\em Отправить 64-\/битное значение в формате little-\/endian. \end{DoxyCompactList}\item 
+int64\+\_\+t \mbox{\hyperlink{class_network_client_a059a03df70e410a07ab570a06c7c7d1d}{receive\+Little\+Endian\+Int64}} (int \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}})
+\begin{DoxyCompactList}\small\item\em Получить 64-\/битное значение в формате little-\/endian. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}{handle\+Network\+Error}} (const string \&error)
+\begin{DoxyCompactList}\small\item\em Обработать сетевую ошибку \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}{sock}}
+\begin{DoxyCompactList}\small\item\em Дескриптор сокета \end{DoxyCompactList}\item 
+struct timeval \mbox{\hyperlink{class_network_client_a3bea1a7afadb7e111d1e3661df835f26}{timeout}}
+\begin{DoxyCompactList}\small\item\em Таймаут для сетевых операций \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс для сетевого взаимодействия 
+
+Управляет сетевым соединением с сервером, включая установку соединения, аутентификацию, отправку данных и получение результатов. 
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00326}{326}}
+
+
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{class_network_client_ac3e6334ffae912c14087fb58072c03d1}\label{class_network_client_ac3e6334ffae912c14087fb58072c03d1} 
+\index{NetworkClient@{NetworkClient}!NetworkClient@{NetworkClient}}
+\index{NetworkClient@{NetworkClient}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{NetworkClient()}{NetworkClient()}}
+{\footnotesize\ttfamily Network\+Client\+::\+Network\+Client (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Конструктор по умолчанию Инициализирует дескриптор сокета и устанавливает таймаут. 
+
+Реализация класса \doxylink{class_network_client}{Network\+Client}.
+
+Конструктор по умолчанию
+
+Инициализирует дескриптор сокета значением -\/1 и устанавливает таймаут в 60 секунд. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00383}{383}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00329}{timeout}}.
+
+\Hypertarget{class_network_client_ab82fb597494c89b4a7ba9fd0d4b659c4}\label{class_network_client_ab82fb597494c89b4a7ba9fd0d4b659c4} 
+\index{NetworkClient@{NetworkClient}!````~NetworkClient@{\texorpdfstring{$\sim$}{\string~}NetworkClient}}
+\index{````~NetworkClient@{\texorpdfstring{$\sim$}{\string~}NetworkClient}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}NetworkClient()}{\string~NetworkClient()}}
+{\footnotesize\ttfamily Network\+Client\+::\texorpdfstring{$\sim$}{\string~}\+Network\+Client (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Деструктор Закрывает сокет если он был открыт. 
+
+Деструктор
+
+Закрывает сокет если он был открыт (значение не -\/1). 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00393}{393}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00328}{sock}}.
+
+
+
+\doxysubsection{Методы}
+\Hypertarget{class_network_client_ad20d3f6b798f243b45c319e6f0edd6e5}\label{class_network_client_ad20d3f6b798f243b45c319e6f0edd6e5} 
+\index{NetworkClient@{NetworkClient}!authenticate@{authenticate}}
+\index{authenticate@{authenticate}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{authenticate()}{authenticate()}}
+{\footnotesize\ttfamily bool Network\+Client\+::authenticate (\begin{DoxyParamCaption}\item[{int}]{sock,  }\item[{const string \&}]{login,  }\item[{const string \&}]{password }\end{DoxyParamCaption})}
+
+
+
+Выполнить аутентификацию на сервере 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em sock} & Дескриптор сокета \\
+\hline
+{\em login} & Логин пользователя \\
+\hline
+{\em password} & Пароль пользователя \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+true если аутентификация успешна, false в противном случае 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках сетевого взаимодействия\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em sock} & Дескриптор сокета \\
+\hline
+{\em login} & Логин пользователя \\
+\hline
+{\em password} & Пароль пользователя \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+true если аутентификация успешна, false в противном случае 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках сетевого взаимодействия\\
+\hline
+\end{DoxyExceptions}
+Процесс аутентификации\+:
+\begin{DoxyEnumerate}
+\item Генерируется случайная соль
+\item Вычисляется SHA-\/224 хэш от конкатенации соли и пароля
+\item Формируется сообщение в формате "{}логин+соль+хэш"{}
+\item Сообщение отправляется на сервер
+\item Ожидается ответ "{}\+OK"{} от сервера 
+\end{DoxyEnumerate}
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00512}{512}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8cpp_source_l00226}{Crypto\+Utils\+::compute\+SHA224()}}, \mbox{\hyperlink{client_8cpp_source_l00202}{Crypto\+Utils\+::generate\+Salt()}}, \mbox{\hyperlink{client_8cpp_source_l00406}{handle\+Network\+Error()}} и \mbox{\hyperlink{client_8h_source_l00328}{sock}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}}.
+
+\Hypertarget{class_network_client_a1c4850d6719e32118d9123851fdb59d2}\label{class_network_client_a1c4850d6719e32118d9123851fdb59d2} 
+\index{NetworkClient@{NetworkClient}!closeConnection@{closeConnection}}
+\index{closeConnection@{closeConnection}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{closeConnection()}{closeConnection()}}
+{\footnotesize\ttfamily void Network\+Client\+::close\+Connection (\begin{DoxyParamCaption}\item[{int}]{sock }\end{DoxyParamCaption})}
+
+
+
+Закрыть соединение 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em sock} & Дескриптор сокета для закрытия \\
+\hline
+\end{DoxyParams}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00600}{600}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00328}{sock}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}}.
+
+\Hypertarget{class_network_client_a8c7aaa25893d526c2874abecf5228154}\label{class_network_client_a8c7aaa25893d526c2874abecf5228154} 
+\index{NetworkClient@{NetworkClient}!connectToServer@{connectToServer}}
+\index{connectToServer@{connectToServer}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{connectToServer()}{connectToServer()}}
+{\footnotesize\ttfamily int Network\+Client\+::connect\+To\+Server (\begin{DoxyParamCaption}\item[{const string \&}]{address,  }\item[{int}]{port }\end{DoxyParamCaption})}
+
+
+
+Подключиться к серверу 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em address} & Адрес сервера \\
+\hline
+{\em port} & Порт сервера \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Дескриптор установленного сокета 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках создания сокета, установки таймаута или подключения\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em address} & Адрес сервера \\
+\hline
+{\em port} & Порт сервера \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Дескриптор установленного сокета 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках создания сокета, установки таймаута или подключения\\
+\hline
+\end{DoxyExceptions}
+Создает TCP-\/сокет, устанавливает таймаут на прием данных, преобразует адрес и устанавливает соединение с сервером. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00464}{464}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8cpp_source_l00406}{handle\+Network\+Error()}}, \mbox{\hyperlink{client_8h_source_l00328}{sock}} и \mbox{\hyperlink{client_8h_source_l00329}{timeout}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}}.
+
+\Hypertarget{class_network_client_a05f153d1ee4d3698193aa3ea756ad136}\label{class_network_client_a05f153d1ee4d3698193aa3ea756ad136} 
+\index{NetworkClient@{NetworkClient}!exchangeData@{exchangeData}}
+\index{exchangeData@{exchangeData}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{exchangeData()}{exchangeData()}}
+{\footnotesize\ttfamily vector$<$ int64\+\_\+t $>$ Network\+Client\+::exchange\+Data (\begin{DoxyParamCaption}\item[{int}]{sock,  }\item[{const \mbox{\hyperlink{struct_vector_data}{Vector\+Data}} \&}]{vectors }\end{DoxyParamCaption})}
+
+
+
+Обмен данными с сервером 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em sock} & Дескриптор сокета \\
+\hline
+{\em vectors} & Векторные данные для отправки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Вектор результатов вычислений для каждого отправленного вектора 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках отправки или приема данных\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em sock} & Дескриптор сокета \\
+\hline
+{\em vectors} & Векторные данные для отправки \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Вектор результатов вычислений для каждого отправленного вектора 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках отправки или приема данных\\
+\hline
+\end{DoxyExceptions}
+Процесс обмена данными\+:
+\begin{DoxyEnumerate}
+\item Отправка количества векторов (little-\/endian)
+\item Для каждого вектора\+: a. Отправка размера вектора (little-\/endian) b. Отправка всех элементов вектора (little-\/endian) c. Получение результата вычислений для вектора (little-\/endian)
+\item Возврат всех полученных результатов 
+\end{DoxyEnumerate}
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00552}{552}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00163}{Vector\+Data\+::get\+Vector()}}, \mbox{\hyperlink{client_8h_source_l00150}{Vector\+Data\+::get\+Vector\+Count()}}, \mbox{\hyperlink{client_8cpp_source_l00406}{handle\+Network\+Error()}}, \mbox{\hyperlink{client_8cpp_source_l00440}{receive\+Little\+Endian\+Int64()}}, \mbox{\hyperlink{client_8cpp_source_l00416}{send\+Little\+Endian()}} и \mbox{\hyperlink{client_8h_source_l00328}{sock}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00692}{Client\+Application\+::process\+Data\+Exchange()}}.
+
+\Hypertarget{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d}\label{class_network_client_ab0d552891103bcb5f4ea6d59103ae50d} 
+\index{NetworkClient@{NetworkClient}!handleNetworkError@{handleNetworkError}}
+\index{handleNetworkError@{handleNetworkError}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{handleNetworkError()}{handleNetworkError()}}
+{\footnotesize\ttfamily void Network\+Client\+::handle\+Network\+Error (\begin{DoxyParamCaption}\item[{const string \&}]{error }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Обработать сетевую ошибку 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em error} & Описание ошибки \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & с комбинированным сообщением об ошибке\\
+\hline
+\end{DoxyExceptions}
+
+\begin{DoxyParams}{Аргументы}
+{\em error} & Описание ошибки \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & с комбинированным сообщением об ошибке\\
+\hline
+\end{DoxyExceptions}
+Комбинирует описание ошибки с текстом системной ошибки из errno. 
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00406}{406}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00512}{authenticate()}}, \mbox{\hyperlink{client_8cpp_source_l00464}{connect\+To\+Server()}}, \mbox{\hyperlink{client_8cpp_source_l00552}{exchange\+Data()}} и \mbox{\hyperlink{client_8cpp_source_l00440}{receive\+Little\+Endian\+Int64()}}.
+
+\Hypertarget{class_network_client_a059a03df70e410a07ab570a06c7c7d1d}\label{class_network_client_a059a03df70e410a07ab570a06c7c7d1d} 
+\index{NetworkClient@{NetworkClient}!receiveLittleEndianInt64@{receiveLittleEndianInt64}}
+\index{receiveLittleEndianInt64@{receiveLittleEndianInt64}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{receiveLittleEndianInt64()}{receiveLittleEndianInt64()}}
+{\footnotesize\ttfamily int64\+\_\+t Network\+Client\+::receive\+Little\+Endian\+Int64 (\begin{DoxyParamCaption}\item[{int}]{sock }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Получить 64-\/битное значение в формате little-\/endian. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em sock} & Дескриптор сокета \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Полученное значение 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em runtime\+\_\+error} & При ошибках приема или неполных данных \\
+\hline
+\end{DoxyExceptions}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00440}{440}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8cpp_source_l00406}{handle\+Network\+Error()}} и \mbox{\hyperlink{client_8h_source_l00328}{sock}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00552}{exchange\+Data()}}.
+
+\Hypertarget{class_network_client_a6b3d3230db60e8eda4811cd8df3d55bc}\label{class_network_client_a6b3d3230db60e8eda4811cd8df3d55bc} 
+\index{NetworkClient@{NetworkClient}!sendLittleEndian@{sendLittleEndian}}
+\index{sendLittleEndian@{sendLittleEndian}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{sendLittleEndian()}{sendLittleEndian()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool Network\+Client\+::send\+Little\+Endian (\begin{DoxyParamCaption}\item[{int64\+\_\+t}]{value,  }\item[{int}]{sock }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Отправить 64-\/битное значение в формате little-\/endian. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em value} & Значение для отправки \\
+\hline
+{\em sock} & Дескриптор сокета \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+true если отправка успешна, false в противном случае 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00428}{428}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00328}{sock}}.
+
+\Hypertarget{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad}\label{class_network_client_a2cef8aaf13e2c43ad1ad5a3e2c886aad} 
+\index{NetworkClient@{NetworkClient}!sendLittleEndian@{sendLittleEndian}}
+\index{sendLittleEndian@{sendLittleEndian}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{sendLittleEndian()}{sendLittleEndian()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool Network\+Client\+::send\+Little\+Endian (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{value,  }\item[{int}]{sock }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Отправить 32-\/битное значение в формате little-\/endian. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em value} & Значение для отправки \\
+\hline
+{\em sock} & Дескриптор сокета \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+true если отправка успешна, false в противном случае 
+\end{DoxyReturn}
+
+
+См. определение в файле \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}} строка \mbox{\hyperlink{client_8cpp_source_l00416}{416}}
+
+
+
+Перекрестные ссылки \mbox{\hyperlink{client_8h_source_l00328}{sock}}.
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00552}{exchange\+Data()}}.
+
+
+
+\doxysubsection{Данные класса}
+\Hypertarget{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347}\label{class_network_client_a684bcf2463751d2f27bd05bdcaf6e347} 
+\index{NetworkClient@{NetworkClient}!sock@{sock}}
+\index{sock@{sock}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{sock}{sock}}
+{\footnotesize\ttfamily int Network\+Client\+::sock\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Дескриптор сокета 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00328}{328}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00512}{authenticate()}}, \mbox{\hyperlink{client_8cpp_source_l00600}{close\+Connection()}}, \mbox{\hyperlink{client_8cpp_source_l00464}{connect\+To\+Server()}}, \mbox{\hyperlink{client_8cpp_source_l00552}{exchange\+Data()}}, \mbox{\hyperlink{client_8cpp_source_l00440}{receive\+Little\+Endian\+Int64()}}, \mbox{\hyperlink{client_8cpp_source_l00428}{send\+Little\+Endian()}}, \mbox{\hyperlink{client_8cpp_source_l00416}{send\+Little\+Endian()}} и \mbox{\hyperlink{client_8cpp_source_l00393}{\texorpdfstring{$\sim$}{\string~}\+Network\+Client()}}.
+
+\Hypertarget{class_network_client_a3bea1a7afadb7e111d1e3661df835f26}\label{class_network_client_a3bea1a7afadb7e111d1e3661df835f26} 
+\index{NetworkClient@{NetworkClient}!timeout@{timeout}}
+\index{timeout@{timeout}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{timeout}{timeout}}
+{\footnotesize\ttfamily struct timeval Network\+Client\+::timeout\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Таймаут для сетевых операций 
+
+
+
+См. определение в файле \mbox{\hyperlink{client_8h_source}{client.\+h}} строка \mbox{\hyperlink{client_8h_source_l00329}{329}}
+
+
+
+Используется в \mbox{\hyperlink{client_8cpp_source_l00464}{connect\+To\+Server()}} и \mbox{\hyperlink{client_8cpp_source_l00383}{Network\+Client()}}.
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{client_8h}{client.\+h}}\item 
+\mbox{\hyperlink{client_8cpp}{client.\+cpp}}\end{DoxyCompactItemize}
